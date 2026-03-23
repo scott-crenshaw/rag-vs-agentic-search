@@ -1,0 +1,6 @@
+eia_raw/
+raw_sources/
+corpus/
+corpus_raw/
+__pycache__/
+.env

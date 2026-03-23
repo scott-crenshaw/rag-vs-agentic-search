@@ -1,0 +1,75 @@
+{
+  "phase": "phase2_raw_corpus",
+  "total_queries": 20,
+  "corpus": "corpus_raw (43 raw sources, 70 documents)",
+  "winners": {
+    "RAG": 5,
+    "Agentic": 12,
+    "Tie": 2,
+    "Excluded": 1
+  },
+  "avg_scores": {
+    "rag": {
+      "accuracy": 3.7,
+      "completeness": 1.15,
+      "precision": 3.4
+    },
+    "agentic": {
+      "accuracy": 3.25,
+      "completeness": 2.8,
+      "precision": 3.55
+    }
+  },
+  "total_tokens": {
+    "rag": {
+      "input": 103210,
+      "output": 5743
+    },
+    "agentic": {
+      "input": 307833,
+      "output": 15984
+    }
+  },
+  "avg_time_s": {
+    "rag": 7.40625,
+    "agentic": 19.1664
+  },
+  "avg_tool_calls": 4.8,
+  "by_difficulty": {
+    "simple_factual": {
+      "RAG": 1,
+      "Agentic": 3,
+      "Tie": 0,
+      "Excluded": 0,
+      "count": 4
+    },
+    "table_lookup": {
+      "RAG": 1,
+      "Agentic": 1,
+      "Tie": 1,
+      "Excluded": 0,
+      "count": 3
+    },
+    "cross_domain": {
+      "RAG": 0,
+      "Agentic": 2,
+      "Tie": 1,
+      "Excluded": 0,
+      "count": 3
+    },
+    "quantitative": {
+      "RAG": 0,
+      "Agentic": 4,
+      "Tie": 0,
+      "Excluded": 0,
+      "count": 4
+    },
+    "synthesis": {
+      "RAG": 3,
+      "Agentic": 2,
+      "Tie": 0,
+      "Excluded": 1,
+      "count": 6
+    }
+  }
+}

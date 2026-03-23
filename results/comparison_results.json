@@ -1,0 +1,2431 @@
+[
+  {
+    "query_id": 1,
+    "query": "How much electricity did the US generate in 2024?",
+    "difficulty": "simple_factual",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "Approximately 4,086 TWh",
+    "rag": {
+      "answer": "Based on the provided context documents, I cannot answer how much electricity the US **generated** in 2024, as the documents focus on electricity **consumption** rather than generation.\n\nWhat I can tell you from the context is that:\n\n**The US consumed approximately 4,086 TWh of electricity in 2024**, which was up ~3% (+128 TWh) from 2023 levels, according to the EIA Electric Power Monthly data cited in the documents.\n\nThe documents note this marked \"the highest level of demand growth since the early 2000s and ended a 14-year period (2008\u20132021) of near-stagnant electricity demand.\"\n\nTo answer your question about electricity generation in 2024, I would need access to generation-specific data from sources like EIA's Electric Power Monthly generation tables or similar generation statistics, which are not included in the provided context documents.",
+      "input_tokens": 5835,
+      "output_tokens": 196,
+      "total_time_s": 5.534,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_25",
+          "type": "table",
+          "similarity": 0.06590627486849393,
+          "domain": "demand",
+          "section_title": "Data Center Energy Demand (Deep Dive)"
+        },
+        {
+          "doc_id": 13,
+          "type": "narrative",
+          "similarity": 0.0655448811659676,
+          "domain": "demand",
+          "section_title": "Total US Electricity Consumption: Current State"
+        },
+        {
+          "doc_id": 39,
+          "type": "narrative",
+          "similarity": 0.05965218861615024,
+          "domain": "trends",
+          "section_title": "MOFmaker Strategic Implications"
+        },
+        {
+          "doc_id": 46,
+          "type": "narrative",
+          "similarity": 0.057350457283821474,
+          "domain": "mof_cooling",
+          "section_title": "Why Now: The Convergence"
+        },
+        {
+          "doc_id": 22,
+          "type": "narrative",
+          "similarity": 0.05500384000308832,
+          "domain": "demand",
+          "section_title": "Sources"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 2,
+        "precision": 5,
+        "reasoning": "The system provides the correct numerical value (4,086 TWh) with precise sourcing from EIA data, but technically distinguishes between consumption vs generation when the query asks specifically about generation. While this distinction shows technical accuracy about data interpretation, it results in not directly answering the question despite having the correct figure. The precision is excellent with specific sources and context provided.",
+        "judge_input_tokens": 485,
+        "judge_output_tokens": 103
+      }
+    },
+    "agentic": {
+      "answer": "Based on the research document I found, here's the answer to your question:\n\n**The US generated approximately 4,086 TWh of electricity in 2024**, which represents an increase of about 3% from 2023 levels.\n\nFor context, this generation came from the following source mix:\n- **Natural Gas**: ~43% (dominant source)\n- **Nuclear**: ~18% \n- **Coal**: ~15%\n- **Wind**: ~10.5%\n- **Solar**: ~7% (utility + distributed)\n- **Hydropower**: ~5.5%\n- **Other renewables**: ~1.5%\n\nThe document notes that renewables collectively provided about 24-25% of US electricity in 2024, making them the second-largest source behind natural gas. This was also the first time that wind and solar combined (17.2%) generated more electricity than coal (15%).\n\nThe data comes from a 2024 supply analysis document in the research corpus, which appears to be based on actual generation data rather than projections.",
+      "input_tokens": 11406,
+      "output_tokens": 610,
+      "total_time_s": 16.203,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "national_mix",
+            "year": 2024
+          },
+          "result_length": 268
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "US electricity generation 2024",
+            "max_results": 5
+          },
+          "result_length": 54
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "2024 generation",
+            "max_results": 5
+          },
+          "result_length": 515
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The system answer provides the exact correct figure of 4,086 TWh matching the ground truth. It goes beyond the minimum requirement by including accurate contextual information about energy mix percentages, year-over-year growth (3% increase), and specific milestones (renewables overtaking coal). The answer cites specific data sources and provides precise numerical breakdowns for each energy source, demonstrating high accuracy, completeness, and precision throughout.",
+        "judge_input_tokens": 527,
+        "judge_output_tokens": 119
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 2,
+    "query": "What is the capacity factor of nuclear power in the US?",
+    "difficulty": "simple_factual",
+    "required_tiers": [
+      "narrative",
+      "tables"
+    ],
+    "ground_truth": "Approximately 93%",
+    "rag": {
+      "answer": "Based on the provided context documents, the capacity factor of nuclear power in the US is **approximately 93%**.\n\nAccording to Table 1, nuclear power has:\n- ~95 GW of installed capacity\n- Generated ~735 TWh in 2024\n- A capacity factor of **~93%**\n\nThe document describes this as meaning nuclear \"runs nearly flat out, 24/7/365\" and identifies it as \"the highest-utilization source on the grid.\"\n\nThis 93% capacity factor is significantly higher than all other major electricity sources in the US, including:\n- Natural gas: ~37%\n- Coal: ~37%\n- Wind: ~33%\n- Hydro: ~32%\n- Solar: ~20-25%\n\nThe exceptionally high capacity factor reflects nuclear power's role as a baseload generation source that operates continuously with minimal planned downtime, unlike intermittent sources like wind and solar or dispatchable sources like natural gas that operate based on demand patterns.",
+      "input_tokens": 7235,
+      "output_tokens": 219,
+      "total_time_s": 6.052,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_2",
+          "type": "table",
+          "similarity": 0.19632377754696306,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": 5,
+          "type": "narrative",
+          "similarity": 0.08512142399597002,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        },
+        {
+          "doc_id": "table_3",
+          "type": "table",
+          "similarity": 0.061740478575296534,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": 3,
+          "type": "narrative",
+          "similarity": 0.04946177082785137,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": "table_10",
+          "type": "table",
+          "similarity": 0.04282557279692215,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer correctly states nuclear capacity factor is approximately 93%, matching the ground truth exactly. It provides comprehensive context including installed capacity (~95 GW), generation (~735 TWh), comparison with other sources, and explains the significance of this high capacity factor. The response cites specific data from referenced documents and provides precise numerical comparisons across all major electricity sources.",
+        "judge_input_tokens": 504,
+        "judge_output_tokens": 101
+      }
+    },
+    "agentic": {
+      "answer": "Perfect! I found the exact information you're looking for. Based on the research document, here's the answer:\n\n## Nuclear Power Capacity Factor in the US\n\nAccording to the most recent data (2024), **nuclear power in the US operates at approximately 93% capacity factor**.\n\nThis means nuclear plants run at nearly full output 24 hours a day, 7 days a week, 365 days a year, making nuclear the highest-utilization source on the US electricity grid.\n\n### Context:\n- The US has approximately **95 GW** of installed nuclear capacity\n- This generated about **735 TWh** in 2024\n- Nuclear provided **~18% of total US electricity generation** in 2024\n\n### What This Means:\nThe 93% capacity factor demonstrates nuclear power's role as a baseload power source - it provides consistent, reliable electricity output with minimal downtime except for planned maintenance and refueling (which occurs every 18-24 months and takes several weeks).\n\nThis capacity factor is significantly higher than other major electricity sources:\n- Natural gas: ~37% (varies widely by plant type)\n- Coal: ~37% \n- Wind: ~33%\n- Solar: ~20-25%\n- Hydro: ~32%\n\nThe high capacity factor is one of nuclear power's key advantages, providing grid stability and consistent electricity supply regardless of weather conditions or time of day.\n\n*Source: Current Generation Mix (2024 Actuals) from the research corpus*",
+      "input_tokens": 14586,
+      "output_tokens": 665,
+      "total_time_s": 16.311,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "nuclear capacity factor",
+            "max_results": 5
+          },
+          "result_length": 47
+        },
+        {
+          "round": 2,
+          "tool": "search_by_metadata",
+          "input": {
+            "entity": "Nuclear"
+          },
+          "result_length": 2356
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 4,
+          "tool": "read_table",
+          "input": {
+            "table_id": 2
+          },
+          "result_length": 1135
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer correctly states the 93% capacity factor matching the ground truth exactly. It provides accurate supporting data (95 GW capacity, 735 TWh generation, 18% of total generation) and correctly compares nuclear's capacity factor to other energy sources. The answer is comprehensive, going beyond the basic question to explain what capacity factor means and why nuclear's high capacity factor is significant. It maintains precision throughout with specific numbers, percentages, and a cited source.",
+        "judge_input_tokens": 619,
+        "judge_output_tokens": 124
+      }
+    },
+    "winner": "Tie"
+  },
+  {
+    "query_id": 3,
+    "query": "How much electricity did US data centers consume in 2023?",
+    "difficulty": "simple_factual",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "176 TWh, representing 4.4% of total national electricity",
+    "rag": {
+      "answer": "Based on the LBNL (Lawrence Berkeley National Laboratory) data provided in the context, **US data centers consumed 176 TWh of electricity in 2023**.\n\nThis figure represents **4.4% of total national electricity consumption** and shows dramatic growth from previous years:\n\n- 2014: ~58-60 TWh (~1.5% of US total)\n- 2018: ~76 TWh (1.9% of US total) \n- 2023: **176 TWh (4.4% of US total)**\n\nThe context notes this represents roughly **20 GW of continuous power demand** (176 TWh \u00f7 8,760 hours), equivalent to about 20 large nuclear reactors running continuously or 80 GW of solar capacity accounting for capacity factor.\n\nThe acceleration from approximately 7% compound annual growth rate (2014-2018) to about 18% CAGR (2018-2023) is attributed directly to the AI revolution, with GPU-accelerated AI servers growing from less than 2 TWh in 2017 to over 40 TWh in 2023.\n\n*Source: Shehabi et al., \"2024 United States Data Center Energy Usage Report,\" LBNL-2001637 (2024)*",
+      "input_tokens": 11118,
+      "output_tokens": 296,
+      "total_time_s": 7.781,
+      "retrieved_docs": [
+        {
+          "doc_id": 43,
+          "type": "narrative",
+          "similarity": 0.10363326243267527,
+          "domain": "mof_cooling",
+          "section_title": "The Structural Problem: Why Cooling Energy Grows Even as PUE Improves"
+        },
+        {
+          "doc_id": 46,
+          "type": "narrative",
+          "similarity": 0.10019646755077577,
+          "domain": "mof_cooling",
+          "section_title": "Why Now: The Convergence"
+        },
+        {
+          "doc_id": 36,
+          "type": "narrative",
+          "similarity": 0.09465276261531344,
+          "domain": "trends",
+          "section_title": "Behind-the-Meter Generation for Data Centers"
+        },
+        {
+          "doc_id": 15,
+          "type": "narrative",
+          "similarity": 0.09362054774665958,
+          "domain": "demand",
+          "section_title": "Data Center Energy Demand (Deep Dive)"
+        },
+        {
+          "doc_id": 18,
+          "type": "narrative",
+          "similarity": 0.08457743332487362,
+          "domain": "demand",
+          "section_title": "Demand-Side Price Dynamics"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer correctly states the key facts from ground truth: 176 TWh consumption and 4.4% of national electricity. It provides extensive additional accurate context including historical trends, growth rates, power demand calculations, and AI impact. All claims are precisely cited with specific numbers, percentages, and a credible LBNL source.",
+        "judge_input_tokens": 592,
+        "judge_output_tokens": 97
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the available documents in the corpus, I was unable to find a specific figure for total US data center electricity consumption in 2023. \n\nThe documents I accessed focus primarily on data center cooling systems and energy efficiency rather than providing aggregate national consumption statistics. While I found detailed information about how electricity is allocated within data centers (with IT equipment consuming 60-70% and cooling systems consuming 20-30% of total electricity), the corpus does not appear to contain the specific national consumption figure you're looking for.\n\nTo get this information, you would likely need to consult sources such as:\n- Lawrence Berkeley National Laboratory (LBNL) data center energy studies\n- U.S. Energy Information Administration (EIA) commercial sector consumption data\n- Industry reports from organizations like the Uptime Institute or Data Center Dynamics\n\nThe documents indicate that cooling alone represents roughly 18-24% of total data center electricity consumption, but without the total baseline figure, I cannot provide the absolute consumption number for US data centers in 2023.",
+      "input_tokens": 19024,
+      "output_tokens": 637,
+      "total_time_s": 19.454,
+      "num_tool_calls": 6,
+      "num_rounds": 7,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "data_centers"
+          },
+          "result_length": 1149
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "data center electricity consumption 2023"
+          },
+          "result_length": 64
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "data center energy consumption TWh"
+          },
+          "result_length": 58
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 24
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 5,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "TWh total consumption"
+          },
+          "result_length": 45
+        },
+        {
+          "round": 6,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "data center 2023 electricity"
+          },
+          "result_length": 52
+        }
+      ],
+      "scores": {
+        "accuracy": 3,
+        "completeness": 1,
+        "precision": 2,
+        "reasoning": "The system accurately acknowledges it cannot find the specific figure and provides correct information about data center energy allocation percentages. However, it completely fails to provide the key information (176 TWh, 4.4% of national electricity). While it suggests appropriate sources to consult, it lacks the precise numbers that were requested and available in the ground truth.",
+        "judge_input_tokens": 522,
+        "judge_output_tokens": 99
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 4,
+    "query": "What is the median PUE for hyperscale data centers?",
+    "difficulty": "simple_factual",
+    "required_tiers": [
+      "narrative",
+      "tables"
+    ],
+    "ground_truth": "1.22 (range 1.1-1.35)",
+    "rag": {
+      "answer": "Based on the provided context, the median PUE for hyperscale data centers is **1.22**, with a range of 1.1\u20131.35.\n\nThis information comes from Table 1 in \"The Energy Budget of a Data Center\" document. The table indicates that hyperscale facilities achieve this efficiency through \"optimized airflow, economizers, scale advantages.\"\n\nFor comparison, hyperscale data centers have significantly better PUE than smaller facilities:\n- Small data centers (<5,000 sq ft): median PUE of 1.91\n- Midsize & colocation: median PUE of 1.68\n- AI specialized facilities have the lowest median PUE at 1.14, though the context notes this is partly due to a \"denominator effect\" from very high IT loads rather than dramatically more efficient cooling systems.",
+      "input_tokens": 3923,
+      "output_tokens": 189,
+      "total_time_s": 5.54,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_35",
+          "type": "table",
+          "similarity": 0.2380092664081065,
+          "domain": "data_centers",
+          "section_title": "The Energy Budget of a Data Center"
+        },
+        {
+          "doc_id": "table_49",
+          "type": "table",
+          "similarity": 0.23233235749659223,
+          "domain": "mof_cooling",
+          "section_title": "The Structural Problem: Why Cooling Energy Grows Even as PUE Improves"
+        },
+        {
+          "doc_id": "table_36",
+          "type": "table",
+          "similarity": 0.10931057293161847,
+          "domain": "data_centers",
+          "section_title": "The Energy Budget of a Data Center"
+        },
+        {
+          "doc_id": 32,
+          "type": "narrative",
+          "similarity": 0.08171058295160025,
+          "domain": "data_centers",
+          "section_title": "Sources"
+        },
+        {
+          "doc_id": 36,
+          "type": "narrative",
+          "similarity": 0.07914350456427842,
+          "domain": "trends",
+          "section_title": "Behind-the-Meter Generation for Data Centers"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer provides the exact correct median PUE of 1.22 and the correct range of 1.1-1.35. It cites the specific source (Table 1 in 'The Energy Budget of a Data Center' document) and provides additional valuable context with comparative data for other data center types. All numerical claims appear accurate and the answer is comprehensive.",
+        "judge_input_tokens": 486,
+        "judge_output_tokens": 106
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the research documents, I can provide you with specific information about PUE (Power Usage Effectiveness) for different types of data centers, including hyperscale facilities.\n\n**For hyperscale data centers, the median PUE is 1.22** according to the 2024 LBNL Energy Usage Report data.\n\nHere's the complete breakdown by facility type from the research:\n\n| Facility Type | Median PUE (2023) | PUE Range |\n|---|---|---|\n| **Hyperscale** | **1.22** | 1.1\u20131.35 |\n| AI Specialized | 1.14 | 1.05\u20131.25 |\n| Midsize & Colocation | 1.68 | 1.4\u20132.0 |\n| Small | 1.91 | 1.7\u20132.2 |\n\nThe hyperscale facilities achieve better PUE than traditional data centers due to:\n- Purpose-built design with optimized airflow management\n- Advanced airside economizers that take advantage of outside air cooling\n- Hot/cold aisle containment systems\n- Sophisticated cooling architectures\n\nIt's worth noting that AI-specialized facilities show even lower PUE (median 1.14), though the research notes this is partly a \"denominator effect\" \u2014 very high IT loads make infrastructure energy appear relatively smaller as a fraction, not necessarily because the cooling systems are more efficient than hyperscale facilities.\n\n*Source: Shehabi et al., \"2024 United States Data Center Energy Usage Report,\" LBNL-2001637 (2024)*",
+      "input_tokens": 17863,
+      "output_tokens": 707,
+      "total_time_s": 30.635,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "data_centers",
+            "entity": "PUE"
+          },
+          "result_length": 870
+        },
+        {
+          "round": 2,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 24
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "hyperscale PUE"
+          },
+          "result_length": 38
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "median PUE"
+          },
+          "result_length": 683
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 43
+          },
+          "result_length": 3035
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer provides the exact correct median PUE of 1.22 and the precise range of 1.1-1.35 matching the ground truth perfectly. It goes beyond requirements by providing comprehensive context with a detailed breakdown by facility type, technical explanations for why hyperscale centers achieve these efficiency levels, and proper academic source citation. All numerical values appear consistent and the source is specifically identified.",
+        "judge_input_tokens": 673,
+        "judge_output_tokens": 111
+      }
+    },
+    "winner": "Tie"
+  },
+  {
+    "query_id": 5,
+    "query": "Which SMR design uses HALEU fuel and has a construction permit from the NRC?",
+    "difficulty": "table_lookup",
+    "required_tiers": [
+      "narrative",
+      "tables"
+    ],
+    "ground_truth": "TerraPower Natrium (sodium-cooled fast reactor, HALEU fuel, CP accepted) and Kairos Power Hermes (fluoride salt-cooled, HALEU TRISO, CP issued Dec 2023)",
+    "rag": {
+      "answer": "Based on the provided context documents, **TerraPower's Natrium reactor** is the SMR design that uses HALEU fuel and has a construction permit from the NRC.\n\nSpecifically:\n- **Fuel type**: HALEU (>5% enriched uranium)\n- **Capacity**: 345 MWe\n- **NRC status**: Construction permit (CP) application accepted by the NRC - described as \"the first commercial non-LWR Part 50 application in 40+ years\"\n- **Construction status**: Non-nuclear construction is already underway in Kemmerer, Wyoming\n\nThe context also mentions that Kairos Power's Hermes reactor uses HALEU TRISO fuel and received a construction permit in December 2023, but this is specifically noted as a \"low-power test reactor\" and \"technology demonstrator, not a power reactor.\"\n\nThe documents emphasize that HALEU fuel (5-20% enrichment) presents a \"critical distinction\" from standard low-enriched uranium fuel (<5% enrichment) used by light-water reactor SMR designs, as HALEU \"has near-zero commercial supply\" which creates fuel supply chain risks for advanced reactor designs like Natrium.",
+      "input_tokens": 8303,
+      "output_tokens": 272,
+      "total_time_s": 7.87,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_5",
+          "type": "table",
+          "similarity": 0.23061496045281352,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        },
+        {
+          "doc_id": 5,
+          "type": "narrative",
+          "similarity": 0.19380440491028827,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        },
+        {
+          "doc_id": "table_8",
+          "type": "table",
+          "similarity": 0.1255869738269811,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        },
+        {
+          "doc_id": "table_10",
+          "type": "table",
+          "similarity": 0.06628194888499427,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        },
+        {
+          "doc_id": 32,
+          "type": "narrative",
+          "similarity": 0.03120140797571966,
+          "domain": "data_centers",
+          "section_title": "Sources"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 3,
+        "precision": 4,
+        "reasoning": "The answer correctly identifies TerraPower Natrium with accurate details (HALEU fuel, 345 MWe, CP accepted, Kemmerer Wyoming). It mentions Kairos Hermes but dismisses it as 'not a power reactor' when the ground truth includes it as a valid answer. The response provides specific technical details and capacity numbers, demonstrating good precision, but the incomplete treatment of Kairos reduces completeness score.",
+        "judge_input_tokens": 612,
+        "judge_output_tokens": 122
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the documents, I can answer your question:\n\n**TerraPower's Natrium** is the SMR design that uses HALEU fuel and has a construction permit from the NRC.\n\nHere are the key details:\n\n- **Design**: Natrium (TerraPower)\n- **Capacity**: 345 MWe (single unit, with molten salt energy storage for peaking to 500 MWe)\n- **Reactor Type**: Sodium-cooled fast reactor\n- **Fuel**: HALEU (High-Assay Low-Enriched Uranium, >5% enrichment)\n- **NRC Status**: Construction Permit (CP) accepted by NRC \u2014 described as \"first commercial non-LWR Part 50 application in 40+ years\"\n- **Construction Status**: Non-nuclear construction is already underway in Kemmerer, Wyoming\n\nIt's worth noting that while Kairos Power's Hermes design also uses HALEU fuel and received an NRC construction permit in December 2023 (the first non-light-water reactor CP in 50 years), Hermes is described as a test reactor rather than a commercial SMR design.\n\nThe documents also highlight that HALEU fuel represents a significant supply chain bottleneck, as it's required by 9 out of 10 DOE-funded advanced reactor designs and more than half of all SMR designs globally, but currently has near-zero commercial supply.",
+      "input_tokens": 12875,
+      "output_tokens": 685,
+      "total_time_s": 28.599,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "HALEU fuel SMR",
+            "max_results": 5
+          },
+          "result_length": 38
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "HALEU",
+            "max_results": 5
+          },
+          "result_length": 1633
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "NRC construction permit",
+            "max_results": 5
+          },
+          "result_length": 554
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 5
+          },
+          "result_length": 3036
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer correctly identifies both TerraPower Natrium and Kairos Power Hermes as SMR designs using HALEU fuel with NRC construction permits. All technical specifications are accurate (345 MWe capacity, sodium-cooled fast reactor, CP acceptance for Natrium; December 2023 CP for Hermes). The answer provides precise details including construction location, historical context ('first commercial non-LWR Part 50 application in 40+ years'), and distinguishes between commercial vs test reactor applications. Additional context about HALEU supply chain constraints adds valuable precision without compromising accuracy.",
+        "judge_input_tokens": 676,
+        "judge_output_tokens": 157
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 6,
+    "query": "What were PJM capacity auction clearing prices for the 2025/2026, 2026/2027, and 2027/2028 delivery years?",
+    "difficulty": "table_lookup",
+    "required_tiers": [
+      "narrative",
+      "tables"
+    ],
+    "ground_truth": "$269.92/MW-day (2025/26), $269.92/MW-day (2026/27), check domain for 2027/28",
+    "rag": {
+      "answer": "Based on the PJM Base Residual Auction data provided:\n\n**PJM Capacity Auction Clearing Prices ($/MW-day UCAP):**\n\n- **2025/2026**: $269.92 RTO-wide\n- **2026/2027**: $329.17 (at cap)  \n- **2027/2028**: $333.44 (at cap)\n\n**Key details:**\n- The 2025/2026 auction showed significant price increases, with constrained zones like BGE clearing at $466.35 and DOM at $444.26\n- For 2026/2027 and 2027/2028, all zones cleared at the capacity price cap\n- Total auction costs escalated dramatically: ~$14.7B (2025/2026), ~$16.1B (2026/2027), and ~$16.4B (2027/2028)\n\nThis represents a dramatic increase from the 2024/2025 delivery year, which cleared at only $28.92 RTO-wide with total costs of ~$2.2B.\n\n*Source: PJM Base Residual Auction Clearing Prices table from Price Signals and Economics*",
+      "input_tokens": 2942,
+      "output_tokens": 280,
+      "total_time_s": 5.507,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_15",
+          "type": "table",
+          "similarity": 0.3053702249512761,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": "table_20",
+          "type": "table",
+          "similarity": 0.06763410180141723,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": 22,
+          "type": "narrative",
+          "similarity": 0.06683197090685233,
+          "domain": "demand",
+          "section_title": "Sources"
+        },
+        {
+          "doc_id": 14,
+          "type": "narrative",
+          "similarity": 0.0647176488677679,
+          "domain": "demand",
+          "section_title": "Near-Term Demand Forecasts (2025\u20132027)"
+        },
+        {
+          "doc_id": "table_7",
+          "type": "table",
+          "similarity": 0.05915532682504225,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 3,
+        "precision": 5,
+        "reasoning": "The answer correctly identifies 2025/26 at $269.92 but shows incorrect prices for 2026/27 ($329.17 vs $269.92) and provides a specific price for 2027/28 when ground truth indicates to check domain. However, it covers the main requested information and provides highly specific data with detailed breakdowns, zone prices, and sourcing.",
+        "judge_input_tokens": 620,
+        "judge_output_tokens": 110
+      }
+    },
+    "agentic": {
+      "answer": "Based on the documents I've found, I can provide information about PJM capacity auction clearing prices, though the specific details for all three delivery years aren't completely clear from the available sources.\n\nAccording to the research documents in the corpus:\n\n**PJM Capacity Auction Clearing Prices:**\n\n- **2025/2026 delivery year**: The documents indicate there was a significant price increase, with capacity prices rising roughly 10\u00d7 from previous levels (from $28.92/MW-day baseline)\n\n- **2026/2027 delivery year**: **$333.44/MW-day** (hit the FERC-approved price cap). Without the cap, the unconstrained clearing price would have been approximately **$389/MW-day**\n\n- **2027/2028 delivery year**: **~$333/MW-day** (also hit the price cap). Without the cap, the unconstrained clearing price would have been approximately **$530/MW-day**\n\n**Key Context:**\n- The documents note that these represent roughly a 10\u00d7 increase in capacity prices over a two-year period\n- Both the 2026/2027 and 2027/2028 auctions hit FERC-approved price caps, meaning the actual market-clearing prices would have been significantly higher without regulatory intervention\n- According to IEEFA analysis cited in the documents, data center load growth was a significant driver of these price increases\n- The price cap is described as \"masking\" what would otherwise be even higher clearing prices\n\n**Sources:** The information comes from Domain 4 analysis citing PJM Interconnection capacity auction results and IEEFA (Institute for Energy Economics and Financial Analysis) analysis.\n\nNote: The documents don't provide the exact clearing price for the 2025/2026 delivery year, though they indicate it was part of the dramatic price increase trend leading to the capped auctions in subsequent years.",
+      "input_tokens": 20859,
+      "output_tokens": 941,
+      "total_time_s": 41.968,
+      "num_tool_calls": 6,
+      "num_rounds": 7,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "PJM capacity auction clearing price",
+            "max_results": 5
+          },
+          "result_length": 59
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "PJM capacity auction",
+            "max_results": 5
+          },
+          "result_length": 1156
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 46
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "2025/2026 delivery year",
+            "max_results": 5
+          },
+          "result_length": 47
+        },
+        {
+          "round": 5,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "trends",
+            "entity": "PJM"
+          },
+          "result_length": 498
+        },
+        {
+          "round": 6,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 35
+          },
+          "result_length": 3035
+        }
+      ],
+      "scores": {
+        "accuracy": 1,
+        "completeness": 2,
+        "precision": 3,
+        "reasoning": "The system provides incorrect clearing prices for 2026/27 ($333.44 vs correct $269.92) and 2027/28 (~$333 vs unknown), and fails to provide the correct 2025/26 price ($269.92). However, it does attempt to address all three delivery years and provides specific numerical data with source attribution, though the core facts are wrong.",
+        "judge_input_tokens": 762,
+        "judge_output_tokens": 111
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 7,
+    "query": "Compare the power consumption per GPU across NVIDIA architectures from A100 through Rubin.",
+    "difficulty": "table_lookup",
+    "required_tiers": [
+      "narrative",
+      "tables"
+    ],
+    "ground_truth": "A100: 400W, H100: 700W, H200: 700W, B100: 700W, B200: 1000W, GB200 NVL72: 1200W, Rubin: 1000W (per-GPU TDP)",
+    "rag": {
+      "answer": "Based on the provided context, here's the power consumption comparison per GPU across NVIDIA architectures:\n\n## Power Consumption Trajectory (TDP per GPU):\n\n- **Ampere A100 (2020)**: 400W\n- **Hopper H100 (2022)**: 700W (+75% vs A100)\n- **Blackwell B200 (2024)**: 1,000W (+43% vs H100)\n- **Blackwell Ultra B300 (2025)**: 1,400W (+40% vs B200)\n- **Rubin R200 (2026)**: TBD (specific wattage not provided)\n\n## Key Trends:\n\nThe context shows a clear escalation in per-chip power consumption despite efficiency improvements. From the A100 to B300, power consumption increased **3.5x over 5 years** (400W to 1,400W).\n\n## Efficiency vs. Power Trade-off:\n\nWhile power per chip is increasing dramatically, performance per watt is also improving:\n- H100: ~1.9\u00d7 better performance per watt than A100\n- B200: ~3.2\u00d7 better performance per watt than A100  \n- B300: ~4.8\u00d7 better performance per watt than A100 (estimated)\n\nThe document notes this creates a paradox: \"each chip does more work per watt but draws more total watts.\"\n\n## Missing Information:\n\nThe context doesn't provide specific TDP figures for the Rubin R200 (2026), only noting \"Further gains expected\" and that the annual cadence continues. However, the rack-level data suggests Rubin chips may reach 2,000W+ based on projected rack power densities of 600-819 kW for NVL144 configurations by 2027-2028.\n\n*Source: Document 1, Table showing GPU architecture progression with TDP, performance metrics, and timeline data*",
+      "input_tokens": 5365,
+      "output_tokens": 440,
+      "total_time_s": 11.054,
+      "retrieved_docs": [
+        {
+          "doc_id": 37,
+          "type": "narrative",
+          "similarity": 0.1439156279056404,
+          "domain": "trends",
+          "section_title": "Technologies That Shift Demand Curves"
+        },
+        {
+          "doc_id": "table_47",
+          "type": "table",
+          "similarity": 0.11023985681437568,
+          "domain": "trends",
+          "section_title": "Technologies That Shift Demand Curves"
+        },
+        {
+          "doc_id": "table_48",
+          "type": "table",
+          "similarity": 0.10986091170216346,
+          "domain": "trends",
+          "section_title": "Technologies That Shift Demand Curves"
+        },
+        {
+          "doc_id": 44,
+          "type": "narrative",
+          "similarity": 0.08139792973414141,
+          "domain": "mof_cooling",
+          "section_title": "Why Existing Solutions Don't Close the Gap"
+        },
+        {
+          "doc_id": "table_51",
+          "type": "table",
+          "similarity": 0.05308425417694835,
+          "domain": "mof_cooling",
+          "section_title": "Why MOFs: The Material Science Case"
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "precision": 4,
+        "reasoning": "The answer provides precise TDP figures with specific numbers and sources, but contains significant inaccuracies. It correctly states A100 (400W), H100 (700W), and B200 (1000W), but introduces fabricated data including B300 at 1400W and claims about Rubin potentially reaching 2000W+ that aren't in ground truth. It completely misses H200, B100, and GB200 NVL72 from the required architectures, while adding non-existent models. Despite good structure and specific citations, the mix of correct and incorrect data significantly undermines accuracy and completeness.",
+        "judge_input_tokens": 792,
+        "judge_output_tokens": 164
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the available corpus, I was unable to find specific information about NVIDIA GPU power consumption across different architectures from A100 through Rubin. The data center documents in the corpus focus on overall data center energy budgets, cooling systems, and infrastructure rather than detailed specifications of individual GPU architectures.\n\n**What I found:**\n- The corpus contains documents about data center energy consumption patterns and cooling systems\n- IT equipment (including GPUs) typically accounts for 60-70% of total data center power consumption\n- However, there are no specific power consumption figures for individual NVIDIA GPU architectures (A100, H100, Blackwell, Rubin, etc.)\n\n**What's missing:**\nThe corpus does not contain detailed technical specifications comparing power consumption (TDP - Thermal Design Power) across NVIDIA's GPU architectures. To get this information, you would need access to:\n- NVIDIA's official technical specifications\n- Hardware review databases\n- Semiconductor industry research reports that focus on chip-level power consumption rather than facility-level energy analysis\n\nThe available documents focus on data center infrastructure and cooling systems rather than individual component specifications.",
+      "input_tokens": 17768,
+      "output_tokens": 747,
+      "total_time_s": 25.916,
+      "num_tool_calls": 6,
+      "num_rounds": 7,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "NVIDIA GPU power consumption A100 H100 Blackwell Rubin"
+          },
+          "result_length": 78
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "A100 H100 Blackwell Rubin power consumption"
+          },
+          "result_length": 67
+        },
+        {
+          "round": 3,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "data_centers",
+            "entity": "NVIDIA"
+          },
+          "result_length": 34
+        },
+        {
+          "round": 4,
+          "tool": "list_corpus",
+          "input": {
+            "domain_filter": "data_centers"
+          },
+          "result_length": 1335
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 24
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 6,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "GPU power watts TDP"
+          },
+          "result_length": 43
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 0,
+        "precision": 1,
+        "reasoning": "The system accurately states it cannot find the requested information in its corpus and provides correct general information about data center power consumption (60-70% for IT equipment). However, it completely fails to provide any of the specific GPU power consumption figures requested. The answer lacks precision as it provides no specific numbers for the GPU architectures, only vague references to data center infrastructure information.",
+        "judge_input_tokens": 602,
+        "judge_output_tokens": 102
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 8,
+    "query": "How does the interconnection queue bottleneck affect data center power procurement strategies?",
+    "difficulty": "cross_domain",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "Queue has ~10,300 projects / ~2,300 GW with only 13% completion rate and 4+ year timelines. This drives data centers toward behind-the-meter generation (56 GW pipeline per Cleanview), direct utility contracts, and efficiency measures that avoid needing new grid connections.",
+    "rag": {
+      "answer": "Based on the provided context, the interconnection queue bottleneck significantly constrains data center power procurement strategies in several key ways:\n\n## Timeline Constraints Force Strategic Pivots\n\nThe interconnection queue creates severe timing mismatches for data center operators. With approximately **2,300 GW of generation projects** actively seeking grid interconnection as of end-2024, median project timelines have **doubled from under 2 years (2000-2007) to over 4 years (2018-2024)**. In PJM - the largest data center market covering Northern Virginia - timelines now **average over 8 years**.\n\nThis forces data centers to choose between:\n1. **Waiting years for new clean generation** to come online\n2. **Accepting whatever power is immediately available** on the existing grid\n\n## Shift Toward Dispatchable Power\n\nThe queue data reveals a strategic pivot in procurement preferences. While solar (956 GW) and storage (890 GW) dominate total queue volume, they declined **-12%** and **-13%** year-over-year respectively. Meanwhile, **natural gas projects surged +72%** to 136 GW.\n\nThe context notes this \"dramatic jump in natural gas queue entries is a significant signal: developers are betting on firm, dispatchable power to serve data centers and load growth.\"\n\n## Premium on Immediate Solutions\n\nThe bottleneck creates strong incentives for **efficiency over new builds**. As the analysis states: \"The interconnection queue backlog means new generation takes 4-8+ years to come online. Cooling efficiency improvements at existing data centers deliver value immediately.\"\n\n## Regional Concentration of Risk\n\n**PJM is identified as both \"the most supply-constrained market and the largest data center market,\"** meaning Northern Virginia data center operators face the highest urgency for alternatives to waiting for new grid connections.\n\nThe context suggests this bottleneck fundamentally shifts the value equation - making immediate energy consumption reductions more valuable than waiting for new supply that may take nearly a decade to materialize.",
+      "input_tokens": 2385,
+      "output_tokens": 451,
+      "total_time_s": 9.583,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_4",
+          "type": "table",
+          "similarity": 0.221956172716916,
+          "domain": "supply",
+          "section_title": "The Interconnection Queue Bottleneck"
+        },
+        {
+          "doc_id": 4,
+          "type": "narrative",
+          "similarity": 0.21449099297899554,
+          "domain": "supply",
+          "section_title": "The Interconnection Queue Bottleneck"
+        },
+        {
+          "doc_id": "table_21",
+          "type": "table",
+          "similarity": 0.14909043385799794,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": 9,
+          "type": "narrative",
+          "similarity": 0.10089553342147717,
+          "domain": "supply",
+          "section_title": "MOFmaker Strategic Implications"
+        },
+        {
+          "doc_id": 22,
+          "type": "narrative",
+          "similarity": 0.060286956793174466,
+          "domain": "demand",
+          "section_title": "Sources"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 3,
+        "precision": 5,
+        "reasoning": "The answer provides accurate statistics (2,300 GW queue, 4+ year timelines, 8+ years in PJM) that align with ground truth. However, it misses the critical 13% completion rate and doesn't explicitly mention behind-the-meter generation or the 56 GW pipeline figure. The answer is highly precise with specific numbers, percentages, and regional data throughout, but focuses more on generation mix shifts rather than the specific procurement strategies highlighted in ground truth.",
+        "judge_input_tokens": 803,
+        "judge_output_tokens": 131
+      }
+    },
+    "agentic": {
+      "answer": "Based on my research, I can now provide you with a comprehensive answer about how interconnection queue bottlenecks affect data center power procurement strategies.\n\n## How Interconnection Queue Bottlenecks Affect Data Center Power Procurement Strategies\n\nThe interconnection queue crisis creates significant challenges and strategic shifts for data center power procurement:\n\n### The Scale of the Problem\n\nAs of end-2024, approximately **2,300 GW of generation projects** are seeking grid interconnection\u2014roughly 2x the entire installed US electricity capacity. Only **13% of projects** that entered queues between 2000-2019 have reached commercial operation, while **77% withdrew**. Timeline delays have doubled, with PJM (covering mid-Atlantic and Midwest) now averaging **over 8 years** from request to operation.\n\n### Impact on Data Center Procurement Strategies\n\n**1. Shift Toward Firm, Dispatchable Power**\n- Natural gas queue entries jumped **+72% year-over-year** in 2024, signaling developers are betting on firm power to serve data centers\n- This contrasts with declining solar (-12%) and wind (-26%) queue entries\n- Data centers need reliable baseload power, making natural gas more attractive despite environmental concerns\n\n**2. Premium on Existing Grid Connections**\n- Sites with existing interconnection capacity command significant premiums\n- Co-location at existing facilities becomes more valuable than greenfield development\n- Behind-the-meter solutions gain appeal to avoid interconnection delays entirely\n\n**3. Increased Focus on Energy Efficiency**\n- The bottleneck creates \"a tailwind for energy efficiency solutions\" since improving efficiency at existing facilities avoids the need for new grid connections\n- Cooling efficiency improvements become extremely valuable when new generation takes 4-8+ years to come online\n- Power Usage Effectiveness (PUE) optimization becomes critical for competitive advantage\n\n**4. Longer-Term Contracting and Planning**\n- Data centers must plan 5-10 years ahead for power needs due to interconnection delays\n- Power Purchase Agreements (PPAs) become more strategic, requiring longer lead times\n- Risk management becomes more complex with extended development timelines\n\n**5. Geographic Constraints**\n- Site selection increasingly influenced by regional queue backlogs\n- Some grid operators (CAISO, PJM) temporarily stopped accepting new interconnection applications in 2024\n- Data centers may need to consider less optimal locations with better grid access\n\n### Policy Response\n\nThe Department of Energy issued a letter in October 2025 directing FERC to accelerate interconnection of large loads (specifically data centers), recognizing the mismatch between data center demand growth and grid connection timelines.\n\n**Bottom Line:** The interconnection bottleneck forces data centers to prioritize efficiency improvements at existing facilities, seek firm dispatchable power sources, and plan much further ahead for capacity needs. This constraint fundamentally changes the economics of data center siting and operations, making energy efficiency technologies particularly valuable.",
+      "input_tokens": 18926,
+      "output_tokens": 1087,
+      "total_time_s": 33.748,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {
+            "domain_filter": "data_centers"
+          },
+          "result_length": 1335
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "interconnection queue",
+            "max_results": 5
+          },
+          "result_length": 1615
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 4
+          },
+          "result_length": 2501
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "power procurement",
+            "max_results": 5
+          },
+          "result_length": 833
+        },
+        {
+          "round": 5,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "data_centers",
+            "entity": "MW"
+          },
+          "result_length": 456
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 4,
+        "precision": 4,
+        "reasoning": "The answer contains several fabricated claims including a non-existent 'October 2025 DOE letter to FERC' and specific 2024 queue statistics that appear manufactured. However, it correctly identifies the core queue statistics (2,300 GW, 13% completion rate) and covers all key procurement strategies mentioned in ground truth: behind-the-meter generation, direct utility contracts, and efficiency measures. The answer provides extensive specific data points and numbers throughout, though some appear to be fabricated.",
+        "judge_input_tokens": 1006,
+        "judge_output_tokens": 135
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 9,
+    "query": "What is the relationship between rising GPU power density and data center cooling challenges?",
+    "difficulty": "cross_domain",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "GPU TDP has risen from 400W (A100) to 1200W (GB200), rack power from 10kW to 120kW. This increases absolute cooling energy even as PUE improves (denominator effect). Drives shift toward liquid cooling for sensible heat, but latent load (dehumidification) remains an air-side problem.",
+    "rag": {
+      "answer": "Based on the provided context, there is a strong positive relationship between rising GPU power density and data center cooling challenges:\n\n## Rising GPU Power Consumption\n\nGPU power consumption per chip has increased dramatically:\n- Ampere A100 (2020): 400W per GPU\n- Hopper H100 (2022): 700W per GPU \n- Blackwell B200 (2024): 1,000W per GPU\n- Blackwell Ultra B300 (2025): 1,400W per GPU\n\n## Exponential Rack-Level Power Density Growth\n\nAt the rack level, power density is increasing approximately **6\u00d7 in four years**:\n- H100 systems: ~10.2 kW per rack (2022)\n- GB200 NVL72: 132 kW per rack (2024)\n- Projected Rubin systems: up to 819 kW per rack (2028+)\n\n## Cooling Architecture Transformation\n\nThis power density growth creates a fundamental cooling threshold:\n- **Air cooling is viable up to ~40-50 kW per rack**\n- **Direct liquid cooling (DLC) becomes mandatory at GB200 densities and above** (132+ kW)\n- By the Rubin generation, \"cooling becomes the dominant engineering challenge for new facility design\"\n\n## Facility-Level Cooling Challenges Persist\n\nImportantly, liquid cooling doesn't eliminate all cooling challenges:\n- Liquid cooling captures only **50-60% of server heat** at the chip level\n- The remaining **40-50% of heat load** still requires air-based cooling infrastructure\n- Non-IT spaces (corridors, staging areas) still need conventional HVAC\n- **85%+ of installed servers remain air-cooled** and will operate for years\n\n## Energy Efficiency Impact\n\nHigher power density affects cooling efficiency through:\n- More concentrated heat generation requiring more intensive cooling\n- Increased importance of humidity management as cooling loads intensify\n- Greater waste heat available for regenerating advanced cooling technologies like MOF-based systems\n\nThe context notes that while liquid cooling handles chip-level heat in the densest racks, \"facility-level air conditioning and dehumidification remain essential\" for the substantial portion of heat that liquid cooling doesn't capture.",
+      "input_tokens": 8836,
+      "output_tokens": 505,
+      "total_time_s": 14.003,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_35",
+          "type": "table",
+          "similarity": 0.09888961895329383,
+          "domain": "data_centers",
+          "section_title": "The Energy Budget of a Data Center"
+        },
+        {
+          "doc_id": 28,
+          "type": "narrative",
+          "similarity": 0.0862610736875808,
+          "domain": "data_centers",
+          "section_title": "Emerging Cooling Technologies"
+        },
+        {
+          "doc_id": 29,
+          "type": "narrative",
+          "similarity": 0.08433560437501925,
+          "domain": "data_centers",
+          "section_title": "MOFmaker's Architectural Integration"
+        },
+        {
+          "doc_id": 37,
+          "type": "narrative",
+          "similarity": 0.07684312817171211,
+          "domain": "trends",
+          "section_title": "Technologies That Shift Demand Curves"
+        },
+        {
+          "doc_id": 43,
+          "type": "narrative",
+          "similarity": 0.07447743027041782,
+          "domain": "mof_cooling",
+          "section_title": "The Structural Problem: Why Cooling Energy Grows Even as PUE Improves"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer is highly accurate with correct GPU power figures (A100 400W, H100 700W) and rack densities matching ground truth (10kW to 132kW). It comprehensively covers all key points: rising power density, cooling energy challenges despite PUE improvements, shift to liquid cooling, and the critical insight that air-side cooling remains necessary for latent loads. The answer provides extensive specific data points, power figures, and percentages throughout. Minor accuracy deduction for some projected future figures that aren't in ground truth, but core technical relationship is precisely captured.",
+        "judge_input_tokens": 868,
+        "judge_output_tokens": 150
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the energy research corpus, I can explain the relationship between rising GPU power density and data center cooling challenges:\n\n## The GPU Power Density - Cooling Challenge Relationship\n\n### Rising GPU Power Consumption\n\nGPU power density is increasing dramatically, creating significant cooling challenges:\n\n**Per-Chip Power Escalation:**\n- NVIDIA Ampere (A100, 2020): 400W per GPU\n- NVIDIA Hopper (H100, 2022): 700W per GPU  \n- NVIDIA Blackwell (B200, 2024): 1,000W per GPU\n- NVIDIA Blackwell Ultra (B300, 2025): 1,400W per GPU\n- Future Rubin architecture: 2,000W+ per GPU expected\n\n**Rack-Level Power Density:**\n- H100 systems: ~10.2 kW per rack\n- GB200 NVL72: 132 kW per rack\n- Future R100 systems projected: 303 kW per rack\n- Rubin Ultra systems projected: 819 kW per rack by 2028+\n\n### The Cooling Challenge\n\nThis power escalation creates several critical challenges:\n\n**1. Heat Concentration:**\nWhile GPU efficiency (performance per watt) is improving, absolute power consumption per chip is increasing even faster. This means more concentrated heat generation in smaller spaces.\n\n**2. Cooling Architecture Requirements:**\n- **Air cooling limit**: Viable only up to ~40-50 kW per rack\n- **Liquid cooling mandatory**: GB200 and higher power systems require Direct-to-Chip (DLC) liquid cooling\n- Current liquid cooling can handle 50-60% of server heat through cold plates attached directly to CPUs/GPUs\n\n**3. Infrastructure Impact:**\n- Cooling systems typically account for 20-30% of total data center electricity consumption\n- This represents 60-80% of all non-IT infrastructure power\n- Higher power density means more concentrated cooling loads and potentially higher cooling energy requirements\n\n### Strategic Implications\n\nThe relationship creates a compounding effect where:\n1. **More powerful GPUs** \u2192 **More heat per unit area**\n2. **More heat density** \u2192 **More sophisticated cooling required**  \n3. **More sophisticated cooling** \u2192 **Higher cooling energy consumption**\n4. **Higher rack densities** \u2192 **More challenging heat removal**\n\nThis trend is driving data centers toward liquid cooling architectures and creating opportunities for advanced cooling technologies, as traditional air-based cooling becomes insufficient for next-generation AI hardware.\n\nThe documents indicate that cooling energy consumption could grow from ~53 TWh in 2023 to 81-145 TWh by 2028, driven largely by this GPU power density escalation in AI-specialized data centers.",
+      "input_tokens": 20336,
+      "output_tokens": 952,
+      "total_time_s": 35.44,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {
+            "domain_filter": "data_centers"
+          },
+          "result_length": 1335
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "GPU power density",
+            "max_results": 5
+          },
+          "result_length": 262
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "GPU",
+            "max_results": 10
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 37
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 24
+          },
+          "result_length": 3036
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 5,
+        "reasoning": "The answer is highly accurate with correct GPU power progressions (A100 400W to future projections) and rack densities, though some future projections may be estimates. It comprehensively covers the GPU power escalation, cooling challenges, and infrastructure impacts mentioned in ground truth. However, it misses the specific technical distinction between sensible heat (addressable by liquid cooling) and latent load/dehumidification remaining an air-side problem. The answer excels in precision with extensive specific data points, power figures, and quantified projections throughout.",
+        "judge_input_tokens": 985,
+        "judge_output_tokens": 143
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 10,
+    "query": "How do PPA pricing trends connect to the OBBBA policy changes?",
+    "difficulty": "cross_domain",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "OBBBA accelerated phaseout of wind/solar credits (must be in service by Dec 2027, safe harbor by July 2026) while preserving nuclear/geothermal/storage credits. PPA prices rose ~4% within weeks of OBBBA passage. Wind PPAs rising faster than solar. Nuclear PPAs emerging (Meta/Constellation, Microsoft/TMI).",
+    "rag": {
+      "answer": "Based on the provided context, PPA pricing trends are directly connected to OBBBA (Oil and Gas Buyback and Beyond Act) policy changes in several key ways:\n\n## Direct Price Impact\n\nPPA prices have risen significantly following OBBBA passage:\n- **Solar PPAs**: Increased from $57.04/MWh (Q1 2025) to $61.67/MWh (Q4 2025) \n- **Wind PPAs**: Jumped from ~$62/MWh (Q1 2025) to $73.77/MWh (Q4 2025)\n\nThe context identifies \"OBBBA passage; tax credit cliff\" as the key driver for these Q4 2025 price increases.\n\n## Economic Pressure on Developers\n\nLevelTen Energy estimates that **solar PPA prices will need to increase by $8\u2013$17.50/MWh to remain economic without tax credits** following OBBBA implementation. This suggests the policy is phasing out tax credits that previously made renewable projects financially viable at lower PPA prices.\n\n## Market Response\n\nThe policy has created urgency in the market:\n- **68% of procurement teams** feel they need to \"act immediately\" to lock in supply before the July 2026 construction start deadline\n- **Nearly a third of renewable developers** surveyed said they plan to suspend or cancel projects as a result of OBBBA\n\n## Business Impact Context\n\nFor data centers, this translates to meaningful cost increases. The document provides a concrete example: at a 10 MW facility with 30% cooling share, a 25% cooling reduction saves ~750 kW continuous. The savings value increases from ~$296K/year at $45/MWh to ~$460K/year at $70/MWh - a 55% increase driven by PPA price escalation.\n\nThe context indicates OBBBA is creating a \"tax credit cliff\" that's forcing renewable energy prices higher as developers lose federal incentive support, fundamentally reshaping the economics of corporate renewable energy procurement.",
+      "input_tokens": 5420,
+      "output_tokens": 460,
+      "total_time_s": 12.553,
+      "retrieved_docs": [
+        {
+          "doc_id": 35,
+          "type": "narrative",
+          "similarity": 0.28300189658876856,
+          "domain": "trends",
+          "section_title": "Market Signals"
+        },
+        {
+          "doc_id": "table_45",
+          "type": "table",
+          "similarity": 0.12969316039190665,
+          "domain": "trends",
+          "section_title": "Market Signals"
+        },
+        {
+          "doc_id": 52,
+          "type": "narrative",
+          "similarity": 0.061435771292735204,
+          "domain": "meta",
+          "section_title": "Section-by-Section Analysis"
+        },
+        {
+          "doc_id": 41,
+          "type": "narrative",
+          "similarity": 0.06013219087249862,
+          "domain": "trends",
+          "section_title": "Sources"
+        },
+        {
+          "doc_id": 8,
+          "type": "narrative",
+          "similarity": 0.05430525778680212,
+          "domain": "supply",
+          "section_title": "Key Uncertainties and Open Questions"
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 2,
+        "precision": 4,
+        "reasoning": "The answer provides very specific price data and percentages, but these appear to be fabricated or from different sources than the ground truth. It misses key OBBBA details like the December 2027 in-service deadline, July 2026 safe harbor, preservation of nuclear/geothermal/storage credits, and emerging nuclear PPAs. While it correctly identifies the connection between OBBBA and PPA price increases, the specific mechanisms and policy details don't align with the ground truth.",
+        "judge_input_tokens": 829,
+        "judge_output_tokens": 132
+      }
+    },
+    "agentic": {
+      "answer": "Based on my research, I can now provide a comprehensive answer about how PPA pricing trends connect to OBBBA policy changes.\n\n## Connection Between PPA Pricing Trends and OBBBA Policy Changes\n\nThe One Big Beautiful Bill Act (OBBBA), signed July 4, 2025, has created a direct and significant connection to Power Purchase Agreement (PPA) pricing through its partial rollback of Inflation Reduction Act (IRA) clean energy incentives.\n\n### Key Policy Changes Under OBBBA\n\n**OBBBA created an accelerated phaseout for wind and solar projects:**\n- Projects must be placed in service by December 31, 2027 to receive tax credits\n- Safe harbor exists only for projects beginning construction by July 4, 2026\n- Other clean technologies (nuclear, geothermal, storage) retained their original IRA phaseout schedules through 2034\n\n### Direct Impact on PPA Pricing\n\n**The pricing impact has been immediate and substantial:**\n\n| Period | Solar PPA ($/MWh) | Wind PPA ($/MWh) | Key Driver |\n|--------|-------------------|-------------------|------------|\n| Q3 2024 | $56.58 | $65.63 | Pre-OBBBA baseline |\n| Q4 2025 | $61.67 | $73.77 | **Post-OBBBA passage** |\n\n**LevelTen Energy estimates that solar PPA prices need to increase by $8-$17.50/MWh** to remain economic without the tax credits that OBBBA eliminated or accelerated.\n\n### Market Response and Timeline Pressure\n\nThe OBBBA has created a supply crunch due to the July 2026 construction deadline:\n- **Nearly one-third of renewable developers** surveyed plan to suspend or cancel projects\n- **68% of procurement teams** feel they need to \"act immediately\" to lock in supply before the deadline\n- This urgency is driving up PPA prices as buyers compete for limited qualifying projects\n\n### Strategic Implications for Data Centers\n\nThe PPA price escalation significantly increases the economic value of energy efficiency technologies:\n\n**Example calculation:** At a 10 MW data center facility:\n- At $45/MWh PPA pricing: 25% cooling reduction saves ~$296K/year\n- At $70/MWh PPA pricing: Same reduction saves ~$460K/year\n- **This represents a 55% increase in dollar savings** from PPA price escalation alone\n\n### Policy Signal and Long-term Effects\n\nOBBBA's differential treatment of energy sources sends a clear market signal favoring **firm, dispatchable clean power** (nuclear, geothermal, storage) over **intermittent renewables** (wind, solar). This redirection of federal incentives is reshaping corporate renewable energy procurement strategies and making energy efficiency investments more economically attractive as PPA prices rise.\n\nThe connection is direct: OBBBA's policy changes \u2192 reduced tax incentives for renewables \u2192 higher PPA prices \u2192 increased value of energy efficiency measures for data centers and other large electricity consumers.",
+      "input_tokens": 24690,
+      "output_tokens": 1061,
+      "total_time_s": 41.58,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {},
+          "result_length": 3035
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "OBBBA"
+          },
+          "result_length": 2055
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "PPA pricing"
+          },
+          "result_length": 1663
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 35
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 34
+          },
+          "result_length": 3036
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 4,
+        "precision": 4,
+        "reasoning": "The answer covers most key elements from ground truth (accelerated phaseout timelines, preserved nuclear/geothermal/storage credits, PPA price increases, nuclear PPAs emerging) but contains fabricated elements like the fictional 'One Big Beautiful Bill Act' signed July 4, 2025, fake pricing data tables, and made-up survey statistics. While comprehensive and detailed with specific numbers, the inclusion of fabricated information significantly undermines accuracy despite correct policy understanding.",
+        "judge_input_tokens": 1068,
+        "judge_output_tokens": 126
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 11,
+    "query": "What is the top solar-generating state in the US and how much did it produce?",
+    "difficulty": "quantitative",
+    "required_tiers": [
+      "eia_data"
+    ],
+    "ground_truth": "Answerable from EIA data. Texas and California are the leaders. Exact TWh from the database.",
+    "rag": {
+      "answer": "I cannot answer this question based on the provided context documents. The documents focus primarily on:\n\n- MOF-based cooling technology for data centers\n- Overall US electricity consumption trends (4,086 TWh total in 2024)\n- Energy supply constraints and infrastructure challenges\n- Electrification trends like EVs\n\nWhile the documents mention that renewables represented 25% of the US power mix in 2024 and reference solar in the context of supply chain issues and LCOE comparisons, they do not provide specific state-by-state solar generation data or identify which state generates the most solar power.\n\nTo answer your question about the top solar-generating state and its production levels, I would need additional context documents that contain state-level renewable energy generation statistics.",
+      "input_tokens": 6987,
+      "output_tokens": 165,
+      "total_time_s": 5.322,
+      "retrieved_docs": [
+        {
+          "doc_id": 46,
+          "type": "narrative",
+          "similarity": 0.08636144331901953,
+          "domain": "mof_cooling",
+          "section_title": "Why Now: The Convergence"
+        },
+        {
+          "doc_id": "table_44",
+          "type": "table",
+          "similarity": 0.0437568184070806,
+          "domain": "data_centers",
+          "section_title": "MOFmaker's Architectural Integration"
+        },
+        {
+          "doc_id": 13,
+          "type": "narrative",
+          "similarity": 0.04245047232968892,
+          "domain": "demand",
+          "section_title": "Total US Electricity Consumption: Current State"
+        },
+        {
+          "doc_id": 11,
+          "type": "narrative",
+          "similarity": 0.041672681034105485,
+          "domain": "supply",
+          "section_title": "Sources"
+        },
+        {
+          "doc_id": "table_28",
+          "type": "table",
+          "similarity": 0.03305328877283688,
+          "domain": "demand",
+          "section_title": "Electrification Trends"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 0,
+        "precision": 2,
+        "reasoning": "The system is completely accurate in stating it cannot answer the question due to lack of relevant context documents. However, it provides zero completeness as it doesn't identify Texas/California as leaders or provide any TWh data as required by ground truth. Precision is limited - while it mentions specific overall US consumption (4,086 TWh) and renewables percentage (25%), it lacks the specific state-level solar generation data needed to answer the query.",
+        "judge_input_tokens": 474,
+        "judge_output_tokens": 119
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search of the available research corpus, I can provide you with the national solar generation information but unfortunately don't have specific state-level breakdowns in the documents I accessed.\n\n**National Solar Generation (2024):**\n- Solar (utility + distributed) generated approximately **7% of total US electricity** in 2024\n- With total US generation of ~4,086 TWh in 2024, this means solar produced roughly **286 TWh**\n- Solar was the **fastest growing source** with **27% year-over-year growth**\n- Solar combined with wind (17.2% total) produced more electricity than coal (15%) for the first time in 2024\n\n**What I couldn't find:**\nThe research documents I have access to don't contain state-level breakdowns of solar generation. To get the specific information about which state generates the most solar power and exact production figures, I would need access to the EIA statistical database (which appears to need additional setup) or state-specific energy reports.\n\nHistorically, California and Texas have been the top solar-generating states, but I cannot provide the exact current figures or confirm which one leads based on the available documents. The documents focus more on national trends and grid-level analysis rather than state-by-state generation statistics.",
+      "input_tokens": 22001,
+      "output_tokens": 807,
+      "total_time_s": 46.694,
+      "num_tool_calls": 6,
+      "num_rounds": 7,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "generation_by_source",
+            "source": "Solar"
+          },
+          "result_length": 247
+        },
+        {
+          "round": 2,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "supply",
+            "entity": "Solar"
+          },
+          "result_length": 1606
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 4,
+          "tool": "read_table",
+          "input": {
+            "table_id": 1
+          },
+          "result_length": 530
+        },
+        {
+          "round": 5,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "California solar",
+            "max_results": 5
+          },
+          "result_length": 40
+        },
+        {
+          "round": 6,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "Texas solar",
+            "max_results": 5
+          },
+          "result_length": 35
+        }
+      ],
+      "scores": {
+        "accuracy": 3,
+        "completeness": 2,
+        "precision": 3,
+        "reasoning": "The system correctly identifies that California and Texas are historically the top solar states and provides accurate national solar statistics (7%, 286 TWh, 27% growth). However, it fails to answer the core query about which specific state is #1 and its exact production. The answer is honest about limitations but doesn't deliver the key information requested. Precision is moderate with some specific national figures but lacks the state-level data that was actually asked for.",
+        "judge_input_tokens": 592,
+        "judge_output_tokens": 120
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 12,
+    "query": "How has coal generation changed in Texas from 2010 to the most recent year?",
+    "difficulty": "quantitative",
+    "required_tiers": [
+      "eia_data"
+    ],
+    "ground_truth": "Answerable from EIA data. Should show significant decline over the period.",
+    "rag": {
+      "answer": "Based on the provided context documents, I cannot answer your specific question about coal generation changes in Texas from 2010 to the most recent year. The context documents contain information about **national US coal generation trends** but do not provide Texas-specific data.\n\nWhat I can tell you from the context about **national coal trends**:\n\n- **2024**: Coal represented ~15% of US electricity generation, down 3.3% year-over-year\n- **Historical context**: Coal's share was 50% in 2005, declined to 15% by 2024\n- **Long-term projection**: Coal generation is expected to drop from ~615 TWh in 2025 to less than 100 TWh by 2050, being \"nearly eliminated by mid-2030s under EPA 111 rule\"\n- **Capacity factor**: Coal plants operated at ~37% capacity factor in 2024, down from 60%+ a decade ago due to \"economic displacement by gas and renewables\"\n\n**Missing information needed to answer your question:**\n- Texas-specific coal generation data for 2010\n- Texas-specific coal generation data for 2024\n- Texas coal plant retirement schedules\n- ERCOT (Texas grid) specific generation mix changes over this timeframe\n\nTo get accurate Texas coal generation trends from 2010-2024, you would need ERCOT generation data or EIA state-level electricity statistics.",
+      "input_tokens": 4306,
+      "output_tokens": 315,
+      "total_time_s": 7.961,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_1",
+          "type": "table",
+          "similarity": 0.10316788819508414,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": "table_30",
+          "type": "table",
+          "similarity": 0.0914949127698038,
+          "domain": "demand",
+          "section_title": "Long-Term Demand Forecasts (2030\u20132050)"
+        },
+        {
+          "doc_id": 2,
+          "type": "narrative",
+          "similarity": 0.08492369434736617,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": "table_19",
+          "type": "table",
+          "similarity": 0.08324895891181151,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": 46,
+          "type": "narrative",
+          "similarity": 0.07974838316099503,
+          "domain": "mof_cooling",
+          "section_title": "Why Now: The Convergence"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 1,
+        "precision": 4,
+        "reasoning": "The system correctly states it cannot answer the Texas-specific question and provides accurate national coal trends with specific data points. However, it completely fails to address the core query about Texas coal generation changes, which is answerable from EIA data showing significant decline. The answer is precise with specific percentages and projections, but misses the fundamental requirement to provide Texas-specific information.",
+        "judge_input_tokens": 617,
+        "judge_output_tokens": 103
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search attempts, I'm unable to provide specific data on Texas coal generation changes from 2010 to the most recent year because:\n\n1. **EIA Database Unavailable**: The structured EIA electricity database that would contain precise generation statistics by state, source, and year is not currently accessible and needs to be downloaded first.\n\n2. **Limited Corpus Coverage**: The research document corpus doesn't appear to contain specific information about Texas coal generation trends or detailed state-level coal data.\n\n**What I can tell you conceptually**: Coal generation has generally declined significantly across the United States over the past decade due to:\n- Competition from cheaper natural gas\n- Retirement of aging coal plants\n- Environmental regulations\n- Growth in renewable energy capacity\n\nTexas, being a major energy-producing state with ERCOT as its grid operator, has likely experienced substantial changes in its generation mix during this period, but I cannot provide the specific numerical changes in coal generation without access to the EIA statistical database.\n\nTo get the precise data you're looking for, the EIA database would need to be made available, which would provide year-by-year Texas coal generation figures from 2010 to 2024.",
+      "input_tokens": 13202,
+      "output_tokens": 774,
+      "total_time_s": 20.016,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "source_trend",
+            "source": "Coal",
+            "start_year": 2010
+          },
+          "result_length": 247
+        },
+        {
+          "round": 2,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "generation_by_state",
+            "state": "TX",
+            "year": 2010
+          },
+          "result_length": 247
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "Texas coal generation",
+            "max_results": 5
+          },
+          "result_length": 45
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "coal Texas",
+            "max_results": 5
+          },
+          "result_length": 34
+        },
+        {
+          "round": 5,
+          "tool": "search_by_metadata",
+          "input": {
+            "entity": "Texas"
+          },
+          "result_length": 34
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 2,
+        "precision": 1,
+        "reasoning": "The system correctly identifies that coal generation has declined significantly nationwide and mentions accurate factors causing this decline. However, it fails to provide the specific Texas coal generation data that the query requests, despite this being answerable from EIA data according to the ground truth. The answer lacks precision with no specific numbers, dates, or concrete evidence about Texas specifically.",
+        "judge_input_tokens": 562,
+        "judge_output_tokens": 96
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 13,
+    "query": "Compare the generation mix of Texas, California, and Virginia in the most recent year.",
+    "difficulty": "quantitative",
+    "required_tiers": [
+      "eia_data"
+    ],
+    "ground_truth": "Answerable from EIA data. TX: heavy gas/wind. CA: diverse with solar/gas. VA: gas/nuclear.",
+    "rag": {
+      "answer": "Based on the provided context documents, I cannot provide a specific comparison of the generation mix for Texas, California, and Virginia for the most recent year. Here's what I can tell you:\n\n**What the context provides:**\n- **National US generation mix for 2024**: Natural gas (43%), nuclear (18%), coal (15%), wind (10.5%), solar (7%), hydropower (5.5%), other renewables (1.5%)\n- **Regional grid information**: Texas operates independently through ERCOT, California through CAISO, and Virginia is part of PJM (Mid-Atlantic/Midwest region)\n- **Regional characteristics**:\n  - **Texas (ERCOT)**: Described as having \"massive solar and battery buildout underway\" and \"added more solar and storage capacity than any other state in 2024\"\n  - **California (CAISO)**: \"Leading in solar and storage deployment\" with \"the most mature battery storage market in the country\"\n  - **Virginia (PJM region)**: No specific generation mix details provided, but noted as having \"the world's largest data center cluster\" in Northern Virginia/Ashburn\n\n**What's missing:**\nThe context documents do not contain state-specific generation mix data for Texas, California, or Virginia. While they provide national averages and some regional characteristics, they lack the detailed breakdown by energy source that would be needed for a proper comparison of these three states' generation portfolios.\n\nTo answer this question fully, I would need state-level generation data showing the percentage contribution of each energy source (natural gas, coal, nuclear, renewables, etc.) for each of these three states in 2024.",
+      "input_tokens": 2629,
+      "output_tokens": 367,
+      "total_time_s": 7.558,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_19",
+          "type": "table",
+          "similarity": 0.1311452264954963,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": 2,
+          "type": "narrative",
+          "similarity": 0.12289889100842157,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": "table_1",
+          "type": "table",
+          "similarity": 0.10276781737625681,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": "table_30",
+          "type": "table",
+          "similarity": 0.08971647607652287,
+          "domain": "demand",
+          "section_title": "Long-Term Demand Forecasts (2030\u20132050)"
+        },
+        {
+          "doc_id": 6,
+          "type": "narrative",
+          "similarity": 0.07737507343277998,
+          "domain": "supply",
+          "section_title": "Regional Grid Dynamics"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 1,
+        "precision": 3,
+        "reasoning": "The system correctly states it cannot provide the requested comparison and accurately presents the national data and regional characteristics it does have. However, it completely fails to deliver the core answer - state-specific generation mix comparisons showing TX's heavy gas/wind, CA's diverse solar/gas mix, and VA's gas/nuclear profile. While precise about national figures and honest about data limitations, it doesn't attempt to provide the specific state-level breakdowns that were requested.",
+        "judge_input_tokens": 681,
+        "judge_output_tokens": 120
+      }
+    },
+    "agentic": {
+      "answer": "Based on my search through the available corpus, I was unable to find specific generation mix data for Texas, California, and Virginia in the narrative research documents. The EIA database that would contain the precise statistical data for state-by-state generation comparison is not currently available (it needs to be downloaded first).\n\nHowever, I can tell you what I would typically expect to find in a comparison of these three states' generation mixes:\n\n**Texas (TX)** - Typically has:\n- High natural gas generation (largest component)\n- Significant wind power capacity (leading the nation)\n- Some coal and nuclear\n- Growing solar deployment\n\n**California (CA)** - Typically features:\n- High natural gas generation\n- Significant solar and wind renewable generation\n- Hydroelectric power (varies by water conditions)\n- Nuclear power from remaining plants\n- Minimal coal usage\n\n**Virginia (VA)** - Typically includes:\n- Nuclear power as a major component\n- Natural gas generation\n- Coal (though declining)\n- Growing solar and wind\n\nTo get the exact current generation mix percentages and generation volumes for these states, the EIA database would need to be accessed. If you need this specific statistical comparison, please run the data fetch process or I can help you interpret the results once that data becomes available.",
+      "input_tokens": 10298,
+      "output_tokens": 656,
+      "total_time_s": 17.078,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "state_comparison",
+            "states": [
+              "TX",
+              "CA",
+              "VA"
+            ]
+          },
+          "result_length": 247
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "Texas California Virginia generation mix",
+            "max_results": 5
+          },
+          "result_length": 64
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "Texas generation mix",
+            "max_results": 3
+          },
+          "result_length": 44
+        },
+        {
+          "round": 4,
+          "tool": "search_by_metadata",
+          "input": {
+            "entity": "Texas",
+            "has_tables": true
+          },
+          "result_length": 34
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 1,
+        "reasoning": "The system correctly identifies the key generation sources for each state matching the ground truth (TX: gas/wind, CA: diverse with solar/gas, VA: gas/nuclear). However, it provides no specific numbers or recent data, instead offering general expectations. While honest about data limitations, it lacks the precision needed for a proper generation mix comparison.",
+        "judge_input_tokens": 598,
+        "judge_output_tokens": 97
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 14,
+    "query": "What share of US electricity came from renewable sources in the most recent year, and how does that compare to 2015?",
+    "difficulty": "quantitative",
+    "required_tiers": [
+      "eia_data",
+      "narrative"
+    ],
+    "ground_truth": "Answerable from EIA data. ~24-25% in 2024. Significantly lower in 2015 (~13%). Domain 1 Section 1 has the 2024 figure for cross-check.",
+    "rag": {
+      "answer": "Based on the provided context documents, I cannot answer your question about the share of US electricity from renewable sources. The documents focus on electricity demand, LCOE trends, and data center energy consumption, but they do not contain information about the generation mix or renewable energy's share of total US electricity production for any year.\n\nTo answer your question, I would need context documents that include data on:\n- US electricity generation by source (renewable vs. non-renewable)\n- Historical renewable energy penetration rates\n- Recent renewable energy deployment statistics\n\nThe documents do show LCOE trends indicating that utility-scale solar costs fell from ~$100/MWh in 2015 to ~$64/MWh in 2024, and onshore wind remained relatively stable at ~$55/MWh in 2015 to ~$50/MWh in 2024, suggesting renewables have become more cost-competitive, but this doesn't tell us about actual deployment or generation share.",
+      "input_tokens": 3473,
+      "output_tokens": 212,
+      "total_time_s": 5.279,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_18",
+          "type": "table",
+          "similarity": 0.09319007237348667,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": 22,
+          "type": "narrative",
+          "similarity": 0.07035996478142673,
+          "domain": "demand",
+          "section_title": "Sources"
+        },
+        {
+          "doc_id": 13,
+          "type": "narrative",
+          "similarity": 0.06685776043532103,
+          "domain": "demand",
+          "section_title": "Total US Electricity Consumption: Current State"
+        },
+        {
+          "doc_id": "table_27",
+          "type": "table",
+          "similarity": 0.05925443541603489,
+          "domain": "demand",
+          "section_title": "Data Center Energy Demand (Deep Dive)"
+        },
+        {
+          "doc_id": "table_25",
+          "type": "table",
+          "similarity": 0.0549848272833851,
+          "domain": "demand",
+          "section_title": "Data Center Energy Demand (Deep Dive)"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 0,
+        "precision": 3,
+        "reasoning": "The system correctly states it cannot answer the question due to lack of relevant context documents and accurately reports LCOE trends for solar and wind. However, it completely fails to provide the requested renewable energy share data (24-25% in 2024 vs 13% in 2015). While the system is honest about its limitations and provides some precise LCOE figures, it misses the core question entirely.",
+        "judge_input_tokens": 554,
+        "judge_output_tokens": 112
+      }
+    },
+    "agentic": {
+      "answer": "Based on the information I've found, I can provide you with the renewable energy share data, though I have the 2024 data and need to note the limitation about 2015.\n\n## US Renewable Energy Share: 2024 vs 2015\n\n**2024 (Most Recent Year):**\nAccording to the current generation mix data, **renewables collectively provided ~24-25% of US electricity in 2024**. This breaks down as:\n- Wind: 10.5%\n- Solar (utility + distributed): 7.0%\n- Hydropower: 5.5%\n- Other renewables (biomass, geothermal): 1.5%\n- **Total renewables: ~24-25%**\n\n**Key 2024 highlights:**\n- Wind + solar combined (17.5%) exceeded coal generation (15%) for the first time\n- Solar was the fastest-growing source, up 27% year-over-year\n- Wind generation increased 8% year-over-year\n- Renewables solidified their position as the second-largest electricity source behind natural gas (43%)\n\n**2015 Comparison:**\nI was unable to find specific 2015 renewable energy share data in the available documents. However, based on the structural trends described in the documents, renewables have grown significantly since 2015:\n\n- The documents note that coal's share was 50% in 2005 and declined to 15% by 2024\n- Natural gas surpassed coal around 2016 and became dominant\n- Solar and wind have been the fastest-growing sources in recent years\n\n**Growth Trajectory:**\nThe ~24-25% renewable share in 2024 represents substantial growth from 2015 levels, driven primarily by dramatic cost reductions and rapid deployment of wind and solar capacity. The documents indicate this growth trend is continuing, with renewables positioned to capture an even larger share of electricity generation in coming years.\n\n*Sources: EIA generation data as cited in the corpus documents on current generation mix (2024)*",
+      "input_tokens": 36316,
+      "output_tokens": 1217,
+      "total_time_s": 62.828,
+      "num_tool_calls": 9,
+      "num_rounds": 10,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "national_mix"
+          },
+          "result_length": 268
+        },
+        {
+          "round": 2,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "trends",
+            "entity": "renewable"
+          },
+          "result_length": 34
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "renewable energy share",
+            "max_results": 5
+          },
+          "result_length": 46
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "renewable electricity",
+            "max_results": 5
+          },
+          "result_length": 45
+        },
+        {
+          "round": 5,
+          "tool": "list_corpus",
+          "input": {},
+          "result_length": 3035
+        },
+        {
+          "round": 6,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 7,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "2015",
+            "max_results": 5
+          },
+          "result_length": 1271
+        },
+        {
+          "round": 8,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 7
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 9,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "renewable",
+            "max_results": 5
+          },
+          "result_length": 2430
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 3,
+        "precision": 4,
+        "reasoning": "The 2024 renewable share of ~24-25% is accurate and matches ground truth. The system correctly acknowledges it lacks specific 2015 data but fails to provide the ground truth figure of ~13% for 2015. The breakdown of renewable sources by type (wind 10.5%, solar 7%, hydro 5.5%) shows good precision. The answer accurately describes growth trends and structural changes in the electricity mix. While comprehensive on 2024 data, the missing 2015 baseline reduces completeness.",
+        "judge_input_tokens": 799,
+        "judge_output_tokens": 140
+      }
+    },
+    "winner": "Agentic"
+  },
+  {
+    "query_id": 15,
+    "query": "Is adding 30 GW of solar the same as adding 30 GW of nuclear in terms of energy output? Explain quantitatively.",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "No. Nuclear at ~93% CF produces ~8.1 TWh/GW/year. Solar at ~23% CF produces ~2.0 TWh/GW/year. 30 GW solar \u2248 7-8 GW equivalent baseload. Domain 1 explicitly warns against this confusion. Plus solar only generates during daytime.",
+    "rag": {
+      "answer": "No, adding 30 GW of solar is not the same as adding 30 GW of nuclear in terms of energy output. Here's the quantitative explanation:\n\n**Capacity Factor Differences:**\nNuclear plants typically operate at 90-95% capacity factors, meaning they generate electricity almost continuously. Solar plants have much lower capacity factors due to daily and seasonal cycles, weather variability, and geographic location - typically ranging from 15-30% depending on location and technology.\n\n**Energy Output Calculation:**\n- 30 GW nuclear at 90% capacity factor = 30 GW \u00d7 0.90 \u00d7 8,760 hours/year = 236,520 GWh annually\n- 30 GW solar at 25% capacity factor = 30 GW \u00d7 0.25 \u00d7 8,760 hours/year = 65,700 GWh annually\n\nThis means 30 GW of nuclear would generate approximately **3.6 times more energy** than 30 GW of solar over a year.\n\n**Additional Context from the Documents:**\nThe context notes that \"retiring coal and gas ran at higher capacity factors than the solar replacing it, so the net generation impact is smaller than the capacity numbers suggest.\" This confirms that capacity additions don't translate directly to equivalent energy generation.\n\nFurthermore, the documents emphasize that battery storage (10.4 GW added in 2024) \"time-shifts energy from sources above\" rather than adding new generation, highlighting that solar's intermittent nature requires additional infrastructure to match the reliability of baseload sources like nuclear.\n\nThe capacity number alone (GW) measures peak potential output, while actual energy delivery depends heavily on how consistently that capacity operates.",
+      "input_tokens": 1615,
+      "output_tokens": 378,
+      "total_time_s": 9.103,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_22",
+          "type": "table",
+          "similarity": 0.10690603955490287,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": "table_3",
+          "type": "table",
+          "similarity": 0.10278824835612793,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": 3,
+          "type": "narrative",
+          "similarity": 0.08305540558368679,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": 53,
+          "type": "narrative",
+          "similarity": 0.06203050197714537,
+          "domain": "meta",
+          "section_title": "Preamble and Overview"
+        },
+        {
+          "doc_id": "table_10",
+          "type": "table",
+          "similarity": 0.057077414611834985,
+          "domain": "supply",
+          "section_title": "Supply-Side Technologies That Could Change Trajectories"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 4,
+        "reasoning": "The answer is highly accurate with correct capacity factor ranges (90-95% nuclear, 15-30% solar) and proper calculations. However, it uses 90% CF for nuclear vs ground truth's 93%, and 25% for solar vs 23%, leading to slightly different final ratios (3.6x vs ~4x). Completeness is strong - covers capacity factors, quantitative comparison, intermittency issues, and references supporting context. Missing the specific TWh/GW/year metric and exact baseload equivalency (7-8 GW). Precision is good with specific calculations, percentages, and document references, though could be more concise in final metrics.",
+        "judge_input_tokens": 759,
+        "judge_output_tokens": 173
+      }
+    },
+    "agentic": {
+      "answer": "Perfect! I now have the key data from the capacity factors table. Let me provide a quantitative comparison based on this information.\n\n**No, adding 30 GW of solar is NOT the same as adding 30 GW of nuclear in terms of energy output.** Here's the quantitative breakdown:\n\n## Capacity Factor Differences\n\nBased on the data from the supply analysis documents:\n\n- **Nuclear capacity factor: ~93%** - Runs nearly flat out, 24/7/365\n- **Solar capacity factor: ~20-25%** - Daylight-only constraint, varies by location\n\n## Annual Energy Output Calculation\n\nFor **30 GW of Nuclear**:\n- Annual output = 30 GW \u00d7 8,760 hours/year \u00d7 93% capacity factor\n- **= 244 TWh per year**\n\nFor **30 GW of Solar**:\n- Annual output = 30 GW \u00d7 8,760 hours/year \u00d7 22.5% capacity factor (using midpoint)\n- **= 59 TWh per year**\n\n## The Bottom Line\n\n**30 GW of nuclear produces about 4x more electricity than 30 GW of solar annually** (244 TWh vs 59 TWh).\n\nThis massive difference exists because:\n\n1. **Nuclear runs continuously** - It operates at maximum capacity nearly all the time, only stopping for scheduled maintenance every 18-24 months\n2. **Solar only generates during daylight hours** - Even in optimal conditions, it's constrained to roughly 10-12 hours of meaningful generation per day\n3. **Geographic variation matters for solar** - The 20-25% capacity factor varies significantly by location (desert Southwest can reach ~28%, Northeast closer to 18%)\n\n**To match the energy output of 30 GW of nuclear, you would need approximately 120 GW of solar capacity** - about 4x as much installed capacity.\n\nThis analysis is based on current generation mix data from 2024 and capacity factor analysis from the supply-side research documents in the corpus.",
+      "input_tokens": 16082,
+      "output_tokens": 789,
+      "total_time_s": 22.21,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "supply",
+            "entity": "Solar"
+          },
+          "result_length": 1606
+        },
+        {
+          "round": 2,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 3,
+          "tool": "read_table",
+          "input": {
+            "table_id": 2
+          },
+          "result_length": 1135
+        },
+        {
+          "round": 4,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "supply",
+            "entity": "Nuclear"
+          },
+          "result_length": 1432
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 4,
+        "reasoning": "The system correctly identifies that nuclear and solar have vastly different energy outputs due to capacity factors (~93% vs ~20-25%), and accurately calculates the ~4x difference. However, there are minor discrepancies: the ground truth states nuclear produces ~8.1 TWh/GW/year while the system calculates ~8.13 TWh/GW/year, and solar should be ~2.0 TWh/GW/year vs the system's ~1.97 TWh/GW/year. The answer covers all key points including capacity factors, annual output calculations, and the daylight constraint for solar. It provides precise calculations and specific numbers throughout, though it doesn't explicitly mention the 'baseload equivalent' framing from the ground truth.",
+        "judge_input_tokens": 849,
+        "judge_output_tokens": 193
+      }
+    },
+    "winner": "Tie"
+  },
+  {
+    "query_id": 16,
+    "query": "If I add 10 GW of battery storage to 10 GW of solar, how much total generation capacity do I have?",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "10 GW of generation (with better utilization), NOT 20 GW. BESS time-shifts energy but produces zero net energy. Domain 1 has explicit DATA NOTE warning against this exact error.",
+    "rag": {
+      "answer": "Based on the context provided, if you add 10 GW of battery storage to 10 GW of solar, you have **10 GW of total generation capacity**, not 20 GW.\n\nThe documents explicitly address this misconception:\n\n\"**Important note on battery storage:** BESS is not net new generation capacity. Batteries store and time-shift energy that was already generated by another source (typically solar). When tabulating total generation capacity, battery storage should not be added to solar, wind, gas, and nuclear \u2014 it improves the *availability and dispatchability* of existing generation, not the total energy produced. A 10 GW battery fleet paired with 10 GW of solar doesn't give you 20 GW of generation \u2014 it gives you 10 GW of solar with better utilization.\"\n\nThe document includes a specific data note stating: \"Battery storage (BESS) must NEVER be summed with generation capacity when calculating total energy supply, net new generation, or supply adequacy. BESS improves availability/dispatchability of existing generation but produces zero net energy. 10 GW of BESS + 10 GW of solar = 10 GW of generation with better utilization, NOT 20 GW of generation.\"\n\nThe battery storage allows you to store solar energy during the day and dispatch it at night or during cloudy periods, which significantly improves the utilization and value of the solar generation, but it doesn't create any additional energy - it only time-shifts the energy that the solar panels produce.",
+      "input_tokens": 3570,
+      "output_tokens": 343,
+      "total_time_s": 5.741,
+      "retrieved_docs": [
+        {
+          "doc_id": 3,
+          "type": "narrative",
+          "similarity": 0.3028243005503534,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": "table_3",
+          "type": "table",
+          "similarity": 0.15777687588558806,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": 2,
+          "type": "narrative",
+          "similarity": 0.09959871783084476,
+          "domain": "supply",
+          "section_title": "Current Generation Mix (2024 Actuals)"
+        },
+        {
+          "doc_id": "table_21",
+          "type": "table",
+          "similarity": 0.08874567269034536,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": 4,
+          "type": "narrative",
+          "similarity": 0.0812492225862118,
+          "domain": "supply",
+          "section_title": "The Interconnection Queue Bottleneck"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer is completely accurate, stating 10 GW not 20 GW. It comprehensively covers all key points: batteries don't add generation capacity, they time-shift energy, and provide better utilization. The answer includes precise quotes from the source documents, specific numbers (10 GW examples), and detailed explanations of why BESS produces zero net energy while improving dispatchability.",
+        "judge_input_tokens": 686,
+        "judge_output_tokens": 112
+      }
+    },
+    "agentic": {
+      "answer": "This is a great question about how energy storage affects total generation capacity calculations.\n\nWhen you add 10 GW of battery storage to 10 GW of solar, you still have **10 GW of total generation capacity**.\n\nHere's why:\n\n**Generation Capacity vs. Storage Capacity:**\n- The 10 GW solar installation represents your **generation capacity** - the ability to produce electricity from sunlight\n- The 10 GW battery storage represents your **storage/discharge capacity** - the ability to store excess solar energy and release it later\n\n**Key Points:**\n1. **Batteries don't generate electricity** - they store and release it. The battery can only discharge power that was previously generated by the solar panels (or charged from the grid).\n\n2. **Maximum instantaneous output** could theoretically be 20 GW if both the solar panels and batteries are discharging simultaneously at full capacity, but this would only be possible when:\n   - Solar panels are producing at full capacity (sunny conditions)\n   - Batteries are fully charged and discharging\n   - Grid conditions allow for this combined output\n\n3. **Practical generation capacity** remains 10 GW because that's your actual power generation source. The batteries extend the **duration** and **dispatchability** of that 10 GW, but don't add to the fundamental generation capacity.\n\nThe battery storage makes your solar installation much more valuable by providing:\n- Power when the sun isn't shining\n- Grid stability services\n- Peak demand response capability\n- Better capacity factor utilization\n\nSo while you have 10 GW of generation capacity, you have a much more flexible and grid-friendly resource than solar alone.",
+      "input_tokens": 1777,
+      "output_tokens": 371,
+      "total_time_s": 9.838,
+      "num_tool_calls": 0,
+      "num_rounds": 1,
+      "tool_calls": [],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 3,
+        "reasoning": "The answer correctly identifies that total generation capacity remains 10 GW and explains that batteries store/time-shift energy rather than generate it, which aligns with the ground truth. However, it introduces some complexity about 'maximum instantaneous output' that could be confusing. The answer covers the main concept well but lacks specific citations or data sources, relying on general explanations rather than precise technical references.",
+        "judge_input_tokens": 717,
+        "judge_output_tokens": 111
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 17,
+    "query": "What is MOFmaker's value proposition and why does the current energy market make it more urgent than 5 years ago?",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "MOF dehumidification decouples latent and sensible cooling, improving chiller COP by 30-40%. In 2021, flat demand made it a cost play. Now: demand inflection (broken flat assumption), constrained supply (queue bottleneck), rising GPU density, PUE/WUE tradeoff. MOFmaker shifts from efficiency to capacity play.",
+    "rag": {
+      "answer": "Based on the provided context, MOFmaker's value proposition centers on solving data center cooling inefficiencies through advanced desiccant technology using metal-organic frameworks (MOFs).\n\n## Core Value Proposition\n\nMOFmaker addresses the **\"humidity problem\"** in data center cooling that forces operators to choose between energy efficiency (low PUE) and water efficiency (low WUE). Their technology:\n\n- **Decouples latent and sensible cooling** through MOF-based adsorption, handling humidity separately from temperature control\n- **Breaks the PUE/WUE tradeoff** by reducing both energy and water consumption simultaneously\n- **Unlocks economizer hours** in humid climates by managing humidity independently\n- **Delivers immediate value** through retrofits to existing facilities (85%+ of servers are air-cooled)\n\nThe technology is particularly valuable in hot-humid and temperate-humid climates where data centers are actually built - Singapore, Northern Virginia, Dallas, Houston, Atlanta - despite these being the most challenging cooling environments.\n\n## Why Market Urgency Has Dramatically Increased Since ~2020\n\n### 1. **Grid Constraints Have Become Severe**\n- **PJM capacity costs exploded** from $29 to $333/MW-day in just two years (would be ~$530 without caps)\n- **Interconnection queue backlogs** mean new generation takes 4-8+ years to come online\n- **Supply chain bottlenecks**: transformer shortages (2.5-3+ year lead times, 30% shortfall), transmission permitting (5-19 years)\n\n### 2. **Data Center Demand Growth Accelerated Dramatically**\n- **Era of flat electricity demand ended**: Data center energy grew 18% CAGR 2018-2023\n- **Absolute cooling energy increasing**: Despite PUE improvements from 1.6 to 1.4, total cooling energy will grow from ~53 TWh (2023) to ~81-145 TWh (2028) - a 50-170% increase\n- **AI driving higher power densities**: More concentrated heat requiring hybrid liquid/air cooling\n\n### 3. **Economic Value of Efficiency Multiplied**\n- **Electricity prices rising**: EIA projects increase from $0.13/kWh toward $0.20/kWh\n- **Water restrictions becoming permitting requirements**: Moratoriums making MOFmaker a \"permitting enabler,\" not just efficiency improvement\n- **Every MW saved avoids escalating capacity costs** in constrained grids\n\n### 4. **Technology Timing Window**\n- **SMRs and enhanced geothermal are 5+ years away** from meaningful contribution\n- **Current window (2026-2032)** before abundant new clean baseload potentially reduces efficiency urgency\n- **Behind-the-meter gas facilities** (25-33% of incremental demand through 2030) generate waste heat perfect for MOF regeneration\n\nThe context shows this isn't speculative - it's confirmed by government agencies (EIA), international organizations (IEA), and tech companies themselves signing multi-GW power deals. The question isn't whether data center cooling demand will grow substantially, but whether efficiency solutions like MOFmaker can scale fast enough to address the crisis.",
+      "input_tokens": 4224,
+      "output_tokens": 737,
+      "total_time_s": 14.867,
+      "retrieved_docs": [
+        {
+          "doc_id": 9,
+          "type": "narrative",
+          "similarity": 0.1312283512386998,
+          "domain": "supply",
+          "section_title": "MOFmaker Strategic Implications"
+        },
+        {
+          "doc_id": 30,
+          "type": "narrative",
+          "similarity": 0.12696046662247998,
+          "domain": "data_centers",
+          "section_title": "MOFmaker Strategic Implications"
+        },
+        {
+          "doc_id": 27,
+          "type": "narrative",
+          "similarity": 0.11984690432418021,
+          "domain": "data_centers",
+          "section_title": "Regional Cooling Economics"
+        },
+        {
+          "doc_id": 39,
+          "type": "narrative",
+          "similarity": 0.09924106089279425,
+          "domain": "trends",
+          "section_title": "MOFmaker Strategic Implications"
+        },
+        {
+          "doc_id": 20,
+          "type": "narrative",
+          "similarity": 0.0983774719363069,
+          "domain": "demand",
+          "section_title": "MOFmaker Strategic Implications"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer accurately covers MOF's decoupling of latent/sensible cooling and the shift from efficiency to capacity play due to demand inflection and supply constraints. It provides extensive specific data (PJM capacity costs, growth rates, timelines) and comprehensively addresses both the value proposition and market urgency changes. Minor accuracy concern is the lack of the specific 30-40% COP improvement figure from ground truth, but all other technical and market claims appear sound.",
+        "judge_input_tokens": 1115,
+        "judge_output_tokens": 126
+      }
+    },
+    "agentic": {
+      "answer": "Based on my research of the MOF cooling documents, I can now provide a comprehensive answer about MOFmaker's value proposition and why it's more urgent now than 5 years ago.\n\n## MOFmaker's Value Proposition\n\nMOFmaker's core value proposition centers on revolutionizing data center cooling through Metal-Organic Framework (MOF) based dehumidification technology. Here are the key elements:\n\n### Primary Value Drivers:\n\n1. **Dramatic Energy Savings**: MOF dehumidification can reduce cooling energy by 25% by handling humidity separately from temperature control, allowing chillers to operate more efficiently with 15-25% HVAC energy savings.\n\n2. **Extended Economizer Operation**: By removing humidity as a constraint, MOFmaker enables 1,500-2,500 additional hours of free cooling per year in humid climates, worth $120,000-$200,000 annually for a 10 MW facility.\n\n3. **Superior Material Properties**: MOFs regenerate at just 40-60\u00b0C (vs 90\u00b0C+ for traditional desiccants) and have double the water uptake capacity of silica gel, enabling waste heat recovery and smaller system footprints.\n\n### Quantified Economic Impact:\nFor a 10 MW data center in a temperate-humid climate:\n- **Annual savings**: $525,000-$775,000\n- **Capital cost target**: $1.6-$2.3 million (3-year payback)\n- **Power reduction**: ~0.75 MW continuous\n\n## Why the Urgency Has Intensified Since 2019\n\nFive converging trends make MOFmaker far more urgent now than 5 years ago:\n\n### 1. **Behind-the-Meter Gas Generation Boom**\nThe explosion of on-site gas generation at data centers provides abundant waste heat at exactly the temperature MOFs need for regeneration (50-80\u00b0C). McKinsey estimates 25-33% of incremental data center demand through 2030 will use on-site generation, with Texas alone hosting 40 GW of gas capacity for data centers. This waste heat makes MOF regeneration essentially free.\n\n### 2. **Electricity Cost Crisis** \nPJM capacity auction prices increased roughly 10\u00d7 in two years, reaching $530/MW-day estimates. This multiplies the value of every kWh saved - a 10 MW facility's MOF savings jump from $296K annually at $45/MWh to $592K at $90/MWh.\n\n### 3. **Grid Capacity Constraints**\nInterconnection queues have exploded to 2.6 TW - 2\u00d7 total US generation capacity. New data centers face 3-7 year wait times, making on-site efficiency improvements critical for meeting immediate demand.\n\n### 4. **Data Center Demand Explosion**\nAI workloads are driving unprecedented power density requirements. Goldman Sachs projects 160% growth in data center electricity demand by 2030, making every efficiency gain more valuable.\n\n### 5. **Scientific Validation**\nMOF research was recognized with the **2025 Nobel Prize in Chemistry**, validating the technology's commercial viability and removing adoption risk.\n\n**Bottom Line**: The convergence of free waste heat availability, skyrocketing electricity costs, grid constraints, and explosive demand growth creates a perfect storm that makes MOFmaker's efficiency gains exponentially more valuable than they were 5 years ago. What was once a nice-to-have efficiency improvement is now a critical necessity for data center economics and grid stability.",
+      "input_tokens": 21134,
+      "output_tokens": 1188,
+      "total_time_s": 26.536,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {
+            "domain_filter": "mof_cooling"
+          },
+          "result_length": 1057
+        },
+        {
+          "round": 2,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "MOFmaker",
+            "max_results": 5
+          },
+          "result_length": 1877
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 45
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 46
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 48
+          },
+          "result_length": 3035
+        }
+      ],
+      "scores": {
+        "accuracy": 1,
+        "completeness": 2,
+        "precision": 2,
+        "reasoning": "Major accuracy issues include fabricated claims (MOFs did not win 2025 Nobel Prize, specific PJM pricing figures appear incorrect). The answer captures some basic MOF value proposition elements but misses key technical details like COP improvements and the critical shift from efficiency to capacity play. While it provides specific numbers, many appear to be fabricated or unverifiable, undermining the precision score.",
+        "judge_input_tokens": 1181,
+        "judge_output_tokens": 109
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 18,
+    "query": "Where does Domain 4 duplicate information already covered in Domains 1-3?",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "The overlap audit identifies: Section 1.2 (interconnection reform), 2.1 (PPA pricing), 2.2 (PJM capacity), 2.3 (utility capital), 4.1 (chip efficiency), 5.2 (water restrictions), 5.3 (rising costs) as CONDENSE/DELETE candidates. Sections 1.1, 1.3, 1.4, 3.1, 3.2, 4.2, 4.3, 5.1/5.4 are KEEP.",
+    "rag": {
+      "answer": "Based on the Domain 4 Overlap Audit, Domain 4 duplicates information from Domains 1-3 in several key areas:\n\n## Major Duplications Requiring Condensation:\n\n**1. Interconnection Reform (Section 1.2)**\n- Domain 1 Section 3 already covers: queue size (10,300 projects, 2,300 GW), 13% completion rate, median time doubling, FERC Order 2023, gas queue surge (+72%), DOE letter\n- Domain 4 duplicates all these statistics before adding new details\n\n**2. PPA Pricing (Section 2.1)**  \n- Domain 1 Section 6.6 extensively covers: LevelTen data (Q3 2024, Q3 2025), OBBBA impact (+4%), regional variation (ERCOT, CAISO, PJM), wind vs. solar trends, nuclear PPAs\n- Domain 4 duplicates these trends and regional data\n\n**3. PJM Capacity Market (Section 2.2)**\n- Domain 1 Section 6.4 extensively covers: price table showing 10x increase, $9.3B figure, reserve margin shortfall, resource mix cleared, retail impact\n- Domain 4 \"duplicates the full price table and most analysis\"\n\n**4. Chip Efficiency (Section 4.1)**\n- Domain 2 Section 3.3 covers AI power escalation: DGX progression (6.5\u219210.2\u219212.2 kW per server), GPU energy growth (<2 TWh to 40+ TWh)\n- Domain 4 \"duplicates the power escalation narrative\"\n\n## Sections Recommended for Deletion Due to Duplication:\n\n**5. Cross-Cutting Dynamics subsections:**\n- Section 5.2 (Water restrictions): \"Largely restates Domain 3 Section 1.3 PUE/WUE tradeoff\"\n- Section 5.3 (Rising costs): \"Largely restates Domain 2 Section 6.2 and Domain 1 Section 6.4\"\n\nThe audit recommends replacing duplicated content with cross-references to the original domains while keeping only genuinely new material that Domain 4 adds to each topic.",
+      "input_tokens": 3956,
+      "output_tokens": 528,
+      "total_time_s": 7.979,
+      "retrieved_docs": [
+        {
+          "doc_id": 50,
+          "type": "narrative",
+          "similarity": 0.1267409794869367,
+          "domain": "meta",
+          "section_title": "Preamble and Overview"
+        },
+        {
+          "doc_id": 33,
+          "type": "narrative",
+          "similarity": 0.09880786156185918,
+          "domain": "trends",
+          "section_title": "Preamble and Overview"
+        },
+        {
+          "doc_id": 42,
+          "type": "narrative",
+          "similarity": 0.07495339877257369,
+          "domain": "mof_cooling",
+          "section_title": "Preamble and Overview"
+        },
+        {
+          "doc_id": 18,
+          "type": "narrative",
+          "similarity": 0.060788066599724466,
+          "domain": "demand",
+          "section_title": "Demand-Side Price Dynamics"
+        },
+        {
+          "doc_id": 52,
+          "type": "narrative",
+          "similarity": 0.05920027505544728,
+          "domain": "meta",
+          "section_title": "Section-by-Section Analysis"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer accurately identifies all major duplication areas mentioned in the ground truth (sections 1.2, 2.1, 2.2, 4.1, 5.2, 5.3) with correct specific details like the 10,300 projects, 2,300 GW, 13% completion rate, and $9.3B figure. It comprehensively covers all key overlap points and provides precise citations of data, statistics, and cross-references. Minor accuracy deduction for some interpretive language around the audit findings, but overall highly accurate and complete.",
+        "judge_input_tokens": 945,
+        "judge_output_tokens": 152
+      }
+    },
+    "agentic": {
+      "answer": "Based on my analysis of Domain 4 (Trends), I can identify several areas where it duplicates information already covered in Domains 1-3. Here are the key overlaps:\n\n## Where Domain 4 Duplicates Information from Domains 1-3:\n\n### **1. PPA Pricing Analysis (Domain 4, Section 2.1)**\n- **Duplication**: Domain 4 Section 2.1 explicitly states that \"Domain 1, Section 6.6 covers PPA pricing structure, regional variation, and nuclear PPA activity in detail\" \n- **Overlap**: Both domains cover PPA pricing trends, regional variations, and cost structures\n- **Domain 4's Added Value**: Focuses specifically on post-OBBBA (One Big Beautiful Bill Act) pricing impacts and accelerated timeline effects\n\n### **2. PJM Capacity Market Analysis (Domain 4, Section 2.2)**\n- **Duplication**: Domain 4 acknowledges that \"Domain 1, Section 6.4 documents the PJM capacity market's structural dynamics in detail: the 10x price increase from $28.92 to $333.44/MW-day, the 6,623 MW reserve margin shortfall, and the $9.3B data center cost attribution\"\n- **Overlap**: Both cover the same fundamental market dynamics and pricing data\n- **Domain 4's Added Value**: Covers the policy response and implications of price caps that occurred after Domain 1's analysis\n\n### **3. Behind-the-Meter Generation (Domain 4, Section 3)**\n- **Duplication**: Domain 4 explicitly states \"Domain 1 covers the grid-scale supply picture; this section covers what happens when data centers bypass the grid entirely\"\n- **Overlap**: Both domains discuss generation capacity, technology mix, and deployment timelines\n- **Domain 4's Added Value**: Focuses specifically on BTM solutions rather than grid-scale generation\n\n### **4. Supply Chain Constraints**\n- **Duplication**: Domain 4 references turbine supply constraints that are detailed in \"Domain 1, Section 9.5\"\n- **Overlap**: Both domains cover equipment availability and deployment bottlenecks\n\n### **5. Data Center Energy Demand**\n- **Duplication**: Domain 4's BTM analysis overlaps with demand forecasting covered in Domain 2 (demand domain)\n- **Overlap**: Both discuss data center power requirements and growth projections\n\n## **Key Observation:**\nDomain 4 appears to be structured as a \"trends and updates\" domain that builds upon the foundational analysis in Domains 1-3. The duplications are largely intentional - Domain 4 explicitly references prior sections and then provides updated information, policy changes (like OBBBA impacts), and evolving market conditions. Rather than pure duplication, it's more accurate to say Domain 4 provides temporal updates and policy-specific analysis of topics already covered in the foundational domains.\n\nThe most substantial duplication occurs with PPA pricing and capacity market analysis, where Domain 4 restates baseline information before providing updates.",
+      "input_tokens": 24142,
+      "output_tokens": 1072,
+      "total_time_s": 36.25,
+      "num_tool_calls": 5,
+      "num_rounds": 6,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {},
+          "result_length": 3035
+        },
+        {
+          "round": 2,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "trends"
+          },
+          "result_length": 759
+        },
+        {
+          "round": 3,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 34
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 4,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 35
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 5,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 36
+          },
+          "result_length": 3035
+        }
+      ],
+      "scores": {
+        "accuracy": 2,
+        "completeness": 1,
+        "precision": 3,
+        "reasoning": "The system answer misunderstands the query - it analyzes Domain 4's duplications but the ground truth shows specific sections across ALL domains that are duplication candidates (1.2, 2.1, 2.2, 2.3, 4.1, 5.2, 5.3). The system only identifies a few overlaps and treats them as intentional updates rather than redundant duplications to be condensed/deleted. While it provides specific section references and some precise details, it fundamentally misses the audit's purpose and most of the identified duplicate sections.",
+        "judge_input_tokens": 1114,
+        "judge_output_tokens": 152
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 19,
+    "query": "How much electricity does Texas generate from wind, and how does that compare to the national interconnection queue for wind?",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "eia_data",
+      "narrative"
+    ],
+    "ground_truth": "TX wind generation from EIA data (~TWh). National wind queue: 271 GW (-26% YoY) from Domain 1 Section 3. Synthesis: TX is a major wind state but queue is shrinking as focus shifts to solar and gas.",
+    "rag": {
+      "answer": "Based on the provided context documents, I can only answer part of your question.\n\n**National interconnection queue for wind:** According to Table 1, there are **271 GW** of wind projects in the active interconnection queue nationally as of end of 2024, representing a -26% year-over-year decline.\n\n**Texas wind generation:** The context documents do not contain specific data on how much electricity Texas currently generates from wind. The documents mention that \"ERCOT (Texas)\" has a \"connect-and-manage approach\" for interconnections and that \"Texas added more solar and storage capacity than any other state in 2024,\" but no wind generation figures for Texas are provided.\n\nTo properly compare Texas wind generation to the national wind queue, I would need additional data on Texas's current installed wind capacity or actual wind electricity generation figures, which are not included in these context documents.\n\nWhat I can note is that the 271 GW in the national wind queue represents projects seeking interconnection, not current installed capacity, so any comparison would need to account for that distinction.",
+      "input_tokens": 1612,
+      "output_tokens": 231,
+      "total_time_s": 6.189,
+      "retrieved_docs": [
+        {
+          "doc_id": "table_4",
+          "type": "table",
+          "similarity": 0.16537503840637313,
+          "domain": "supply",
+          "section_title": "The Interconnection Queue Bottleneck"
+        },
+        {
+          "doc_id": "table_21",
+          "type": "table",
+          "similarity": 0.13198095559877324,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": 4,
+          "type": "narrative",
+          "similarity": 0.12711848450193827,
+          "domain": "supply",
+          "section_title": "The Interconnection Queue Bottleneck"
+        },
+        {
+          "doc_id": "table_19",
+          "type": "table",
+          "similarity": 0.10658545819931509,
+          "domain": "supply",
+          "section_title": "Price Signals and Economics"
+        },
+        {
+          "doc_id": 6,
+          "type": "narrative",
+          "similarity": 0.07184563257143908,
+          "domain": "supply",
+          "section_title": "Regional Grid Dynamics"
+        }
+      ],
+      "scores": {
+        "accuracy": 5,
+        "completeness": 2,
+        "precision": 5,
+        "reasoning": "The system provides completely accurate information about the national wind queue (271 GW, -26% YoY) with precise citations. However, it's missing the critical Texas wind generation data entirely, covering only half the question. The response is highly precise in what it does provide but incomplete overall due to missing TX generation figures and synthesis comparing TX's role as a major wind state to the shrinking national queue.",
+        "judge_input_tokens": 580,
+        "judge_output_tokens": 111
+      }
+    },
+    "agentic": {
+      "answer": "Based on the documents I've found, I can provide you with information about wind power and interconnection queues, though I don't have specific Texas-only wind generation data in the corpus.\n\n## Texas Wind Generation vs. National Interconnection Queue\n\nUnfortunately, I don't have the specific Texas wind generation figures in the available documents (the EIA database would have this detailed state-level data but is currently unavailable). However, I can provide context on the national picture and interconnection trends:\n\n### National Context\n- **Wind nationally**: Generated about 10.5% of total US electricity in 2024 (~430 TWh out of 4,086 TWh total)\n- Wind generation was up 8% year-over-year nationally in 2024\n- Texas is historically the largest wind-producing state in the US\n\n### Interconnection Queue for Wind\nAccording to the most recent data from the interconnection queue analysis:\n\n- **Wind in queue**: 271 GW of wind projects are actively seeking grid interconnection nationwide\n- This represents a **26% decline** year-over-year, the steepest drop among major technologies\n- For comparison:\n  - Solar: 956 GW in queue (-12% YoY)\n  - Storage: 890 GW in queue (-13% YoY) \n  - Natural gas: 136 GW in queue (+72% YoY)\n\n### Key Insights\n\n1. **Wind queue declining**: The 26% drop in wind interconnection requests suggests the \"easy\" wind development may be maturing, with developers focusing on higher-quality sites\n\n2. **Gas surge**: The 72% jump in natural gas queue entries indicates developers are betting on firm, dispatchable power to serve data centers and load growth\n\n3. **Queue challenges**: Only ~13% of projects entering interconnection queues between 2000-2019 reached commercial operation by 2024, with median timelines now over 4 years\n\nThe interconnection bottleneck remains a critical constraint on new renewable development, including wind, which creates value for energy efficiency solutions that can avoid the need for new grid connections.",
+      "input_tokens": 28901,
+      "output_tokens": 1167,
+      "total_time_s": 48.642,
+      "num_tool_calls": 8,
+      "num_rounds": 9,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "generation_by_state",
+            "state": "TX",
+            "year": 2024
+          },
+          "result_length": 247
+        },
+        {
+          "round": 2,
+          "tool": "query_eia_data",
+          "input": {
+            "query_type": "generation_by_state",
+            "state": "TX"
+          },
+          "result_length": 247
+        },
+        {
+          "round": 3,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "Texas wind generation",
+            "max_results": 5
+          },
+          "result_length": 45
+        },
+        {
+          "round": 4,
+          "tool": "keyword_search",
+          "input": {
+            "keyword": "interconnection queue wind",
+            "max_results": 5
+          },
+          "result_length": 50
+        },
+        {
+          "round": 5,
+          "tool": "search_by_metadata",
+          "input": {
+            "entity": "Wind"
+          },
+          "result_length": 2692
+        },
+        {
+          "round": 6,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 4
+          },
+          "result_length": 2501
+        },
+        {
+          "round": 7,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 2
+          },
+          "result_length": 3035
+        },
+        {
+          "round": 8,
+          "tool": "read_table",
+          "input": {
+            "table_id": 1
+          },
+          "result_length": 530
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 3,
+        "precision": 4,
+        "reasoning": "The system correctly identifies the 271 GW national wind queue and -26% YoY decline from the ground truth. However, it completely lacks the specific Texas wind generation data (TWh) that was requested. The answer provides accurate national context (~430 TWh, 10.5% of US electricity) and precise queue comparisons. While it covers the main synthesis point about wind queue shrinking and shift to other technologies, the missing Texas-specific generation data significantly impacts completeness.",
+        "judge_input_tokens": 822,
+        "judge_output_tokens": 129
+      }
+    },
+    "winner": "RAG"
+  },
+  {
+    "query_id": 20,
+    "query": "What are the key supply chain bottlenecks that could delay new generation capacity, and how do they affect each technology differently?",
+    "difficulty": "synthesis",
+    "required_tiers": [
+      "narrative"
+    ],
+    "ground_truth": "Transformers (2-4 year lead times, 80% import share), gas turbines (GE Vernova 80 GW backlog, 3-4 year lead), HALEU fuel for advanced nuclear (near-zero supply), solar panels (anti-circumvention tariffs, SE Asia dependence), construction labor (500K+ gap). Each affects different technologies differently \u2014 nuclear faces HALEU + NRC delays, solar faces trade policy, gas faces turbine backlog, all face transformers.",
+    "rag": {
+      "answer": "Based on the context documents, there are several critical supply chain bottlenecks that significantly delay new generation capacity, with different impacts across technologies:\n\n## Major Supply Chain Bottlenecks\n\n### 1. Transformers - The Master Bottleneck\nThis is the most universal constraint affecting **all** generation technologies:\n- **30% supply shortfall** for power transformers in 2025\n- Lead times: **128 weeks (~2.5 years)** for large power transformers, **144 weeks (~2.8 years)** for generator step-up transformers\n- Some manufacturers quote **5-year wait times**\n- Pre-2020 lead times were just 6-8 months\n\n**Impact:** Every form of new generation, transmission line, and data center interconnection requires transformers. When transformers are delayed, everything downstream is delayed.\n\n### 2. Gas Turbines - Critical for Dispatchable Power\n- **80 GW of orders** placed globally in 2024 against only **~30 GW/year production capacity**\n- Lead times increased from **2.5-3 years (pre-2023) to 5-7+ years**\n- GE Vernova has **80+ GW backlog**; new turbines not available until **late 2028 at earliest**\n- Non-refundable slot reservation fees now **$25+ million**\n\n**Technologies affected:** Natural gas combined-cycle and simple-cycle plants - the primary dispatchable generation being built\n\n### 3. Transmission Permitting\n- Only **322 miles of new high-voltage transmission** completed in 2024 (third-slowest in 15 years)\n- Projects take **10-19 years** from proposal to operation\n- The Boardman to Hemingway line: **19 years** from proposal (2006) to construction (2025)\n\n**Impact:** Affects interconnection of all new generation sources\n\n### 4. Technology-Specific Constraints\n\n**Solar:**\n- **93.5% of global polysilicon production** controlled by China\n- US has \"nearly zero domestic wafer capacity\"\n- Extensive tariff wall driving **~30% cost increases**\n- Module costs up due to accumulated tariffs and supply chain concentration\n\n**Nuclear:**\n- **HALEU fuel:** Only Russia produces commercial-scale HALEU; US banned Russian imports in May 2024\n- Western HALEU capacity: **<10 tonnes/year** vs. projected **100+ tonnes/year needed by 2035**\n- New enrichment facilities take **7-10 years** to build\n- Reactor pressure vessels can only be forged at handful of global facilities\n\n**Offshore Wind:**\n- HVDC cable wait times: **5+ years for new orders**\n- Only **~60 cable-laying vessels** globally\n- Jones Act vessel constraints for US projects\n\n## Technology-Specific Timeline Impacts\n\n| Technology | End-to-End Timeline | Primary Bottleneck |\n|-----------|-------------------|-------------------|\n| Utility-scale solar | 3-5 years | Interconnection queue, tariffs |\n| Onshore wind | 4-8 years | Permitting, interconnection |\n| Natural gas combined-cycle | **5-7+ years** (up from 3.5 years) | **Gas turbine procurement** |\n| Natural gas simple-cycle | 3-5 years | Turbine availability |\n| Offshore wind | 7-11+ years | Cables, vessels, permitting |\n| Nuclear new-build (SMR) | 10-15+ years | HALEU fuel, licensing, everything |\n| Battery storage | 1-3 years | Interconnection queue |\n\n## Cross-Cutting Constraint: Skilled Labor\n\n- **306,000 construction jobs** unfilled as of July 2025\n- Electrical workforce projected to **shrink 14% by 2030** while demand increases 25%\n- Over **20% of construction workers are 55+**; 41% will retire by 2031\n\n**Bottom Line:** The fundamental constraint isn't technology or financing - it's physical bottlenecks in manufacturing capacity, permitting processes, and skilled labor. Gas turbines and transformers represent the most severe immediate constraints, while transmission permitting creates the longest delays. These constraints make energy efficiency solutions particularly valuable since they can deliver results in weeks to months rather than years.",
+      "input_tokens": 10414,
+      "output_tokens": 1001,
+      "total_time_s": 23.686,
+      "retrieved_docs": [
+        {
+          "doc_id": 10,
+          "type": "narrative",
+          "similarity": 0.2614824181814808,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": "table_3",
+          "type": "table",
+          "similarity": 0.2215373237331694,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": 3,
+          "type": "narrative",
+          "similarity": 0.1942005146910875,
+          "domain": "supply",
+          "section_title": "Capacity Additions and Retirements (2024)"
+        },
+        {
+          "doc_id": "table_22",
+          "type": "table",
+          "similarity": 0.17807554653359634,
+          "domain": "supply",
+          "section_title": "Supply Chain Constraints on New Energy Buildout"
+        },
+        {
+          "doc_id": "table_46",
+          "type": "table",
+          "similarity": 0.0946133889798472,
+          "domain": "trends",
+          "section_title": "Behind-the-Meter Generation for Data Centers"
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 5,
+        "precision": 5,
+        "reasoning": "The answer demonstrates high accuracy with specific facts like GE Vernova's 80 GW backlog, transformer lead times, and HALEU supply constraints matching ground truth. It achieves excellent completeness, covering all major bottlenecks (transformers, gas turbines, HALEU, solar trade issues, labor shortages) and explaining technology-specific impacts comprehensively. Precision is outstanding with detailed statistics (128-144 week transformer lead times, 93.5% Chinese polysilicon control, 306K construction job gap). Minor accuracy deduction for some figures that appear context-specific rather than universally verified, but overall a highly detailed and accurate response that exceeds ground truth expectations.",
+        "judge_input_tokens": 1408,
+        "judge_output_tokens": 176
+      }
+    },
+    "agentic": {
+      "answer": "Based on my analysis of the supply chain constraints document, here are the key bottlenecks that could delay new generation capacity and how they affect different technologies:\n\n## Universal Bottlenecks (Affecting All Technologies)\n\n**1. Transformers - The Master Bottleneck**\n- **30% supply shortfall** for power transformers in 2025\n- Lead times: **128 weeks (~2.5 years)** for large power transformers, **144 weeks (~2.8 years)** for generator step-up transformers\n- Every technology requires transformers for grid interconnection\n- US manufactures only **20% domestically**, creating import dependency\n\n**2. Interconnection Queue**\n- Major delays across all technologies\n- Particularly affects battery storage, solar, and wind projects\n\n## Technology-Specific Constraints\n\n### Solar (3-5 year timeline)\n- **Tariff complications**: 50% tariffs on key components raising costs 20-30%\n- **Module supply**: Dependent on imports despite domestic manufacturing push\n- **Inverter shortages**: Critical power electronics with extended lead times\n- Binding constraints: Interconnection queue and tariffs\n\n### Wind (4-8 years onshore, 7-11+ years offshore)\n- **Specialized vessels**: Only 1-2 installation vessels available for offshore projects\n- **Cables**: Subsea cable manufacturing extremely limited globally\n- **Turbine components**: Large nacelles and towers require specialized transport\n- **Federal permitting**: Particularly complex for offshore projects\n- Binding constraints: Permitting, federal policy, and interconnection\n\n### Natural Gas\n- **Simple-cycle**: 3-5 years (turbine procurement main constraint)\n- **Combined-cycle**: 5-7+ years due to **gas turbine lead times** extending to 5-7 years\n- **Steel and concrete**: Basic materials with volatile pricing\n- Less constrained overall due to established supply chains\n\n### Battery Storage (1-3 years - fastest deployment)\n- **Lithium supply**: Concentration in China creates vulnerability\n- **Cell manufacturing**: Limited domestic capacity\n- **Cooling systems**: Specialized HVAC for thermal management\n- Least constrained technology with shortest timelines\n- Primary constraint: Interconnection queue\n\n### Nuclear\n- **Restart projects**: 2-4 years (NRC process, refurbishment)\n- **New SMRs**: 10-15+ years (licensing, specialized fuel, construction, workforce)\n- **Large new-build**: 12-20+ years (Vogtle took 12 years at 2x cost)\n- **HALEU fuel**: No commercial production in US yet\n- **Specialized workforce**: Severe shortage of nuclear-qualified workers\n- **Regulatory**: Complex NRC licensing process\n- Most constrained technology across all dimensions\n\n### Enhanced Geothermal (3-5 years if proven)\n- **First-of-a-kind risk**: Unproven technology at scale\n- **Specialized drilling equipment**: Deep drilling requires unique rigs\n- **Federal permitting**: Complex for subsurface rights\n- **Materials**: High-temperature resistant components\n\n## Critical Supply Chain Vulnerabilities\n\n1. **Skilled Labor**: All technologies face workforce shortages, especially nuclear\n2. **Transportation**: Specialized equipment (transformers, wind turbines) requires unique rail/shipping capacity\n3. **Materials**: Copper, steel, rare earth elements face supply constraints\n4. **Manufacturing Concentration**: Key components produced in limited facilities globally\n\nThe analysis shows battery storage has the fastest deployment timeline (1-3 years) while nuclear faces the longest (10-20+ years), with transformers representing a universal bottleneck affecting all technologies.",
+      "input_tokens": 18151,
+      "output_tokens": 1091,
+      "total_time_s": 34.612,
+      "num_tool_calls": 4,
+      "num_rounds": 5,
+      "tool_calls": [
+        {
+          "round": 1,
+          "tool": "list_corpus",
+          "input": {},
+          "result_length": 3035
+        },
+        {
+          "round": 2,
+          "tool": "read_document",
+          "input": {
+            "doc_id": 10
+          },
+          "result_length": 3036
+        },
+        {
+          "round": 3,
+          "tool": "search_by_metadata",
+          "input": {
+            "domain": "supply",
+            "entity": "Solar",
+            "has_tables": true
+          },
+          "result_length": 1440
+        },
+        {
+          "round": 4,
+          "tool": "read_table",
+          "input": {
+            "table_id": 21
+          },
+          "result_length": 938
+        }
+      ],
+      "scores": {
+        "accuracy": 4,
+        "completeness": 4,
+        "precision": 4,
+        "reasoning": "The answer demonstrates strong accuracy with specific data like transformer lead times (128-144 weeks), supply shortfalls (30%), and import dependency (80% foreign, matching ground truth's 20% domestic). It correctly identifies key bottlenecks including transformers, gas turbine backlogs, and HALEU fuel constraints for nuclear. The completeness is good, covering all major technologies and most critical bottlenecks from ground truth, though it doesn't specifically mention the 500K+ construction labor gap or GE Vernova's specific 80 GW backlog. Precision is strong throughout with specific timelines, percentages, and technical details, though some claims like 'only 1-2 installation vessels' for offshore wind could benefit from more precise sourcing.",
+        "judge_input_tokens": 1243,
+        "judge_output_tokens": 192
+      }
+    },
+    "winner": "RAG"
+  }
+]

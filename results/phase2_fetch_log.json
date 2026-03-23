@@ -1,0 +1,425 @@
+{
+  "total_attempted": 47,
+  "total_succeeded": 43,
+  "total_failed": 4,
+  "total_word_count": 36813,
+  "source_type_distribution": {
+    "government": 7,
+    "industry": 19,
+    "news": 9,
+    "academic": 2,
+    "technical": 6
+  },
+  "sources": [
+    {
+      "id": 1,
+      "source_name": "EIA Electric Power Monthly",
+      "url": "https://www.eia.gov/electricity/monthly/",
+      "source_type": "government",
+      "status": "success",
+      "word_count": 231
+    },
+    {
+      "id": 2,
+      "source_name": "EIA Short-Term Energy Outlook (STEO)",
+      "url": "https://www.eia.gov/outlooks/steo/",
+      "source_type": "government",
+      "status": "success",
+      "word_count": 1774
+    },
+    {
+      "id": 3,
+      "source_name": "LBNL Queued Up 2025 Edition",
+      "url": "https://www.publicpower.org/periodical/article/report-details-projects-looking-interconnect-grid-end-2024",
+      "source_type": "government",
+      "status": "success",
+      "reason": "Primary URL (emp.lbl.gov) returned 403. Fetched via APPA summary instead.",
+      "word_count": 282
+    },
+    {
+      "id": 4,
+      "source_name": "FERC Order 2023",
+      "url": "https://www.troutman.com/insights/troutman-pepper-summary-of-ferc-order-no-2023-on-generator-interconnection-reform/",
+      "source_type": "government",
+      "status": "success",
+      "reason": "Primary URL (ferc.gov) returned 403. Fetched via Troutman Pepper legal summary instead.",
+      "word_count": 424
+    },
+    {
+      "id": 5,
+      "source_name": "DOE National Transmission Planning Study",
+      "url": "https://www.niskanencenter.org/doe-finalizes-long-awaited-national-transmission-planning-study/",
+      "source_type": "government",
+      "status": "success",
+      "reason": "Primary URL (energy.gov) returned 404. Content assembled from Niskanen Center and Perkins Coie summaries plus WebSearch data.",
+      "word_count": 883
+    },
+    {
+      "id": 6,
+      "source_name": "BLS Electrician Employment Projections",
+      "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+      "source_type": "government",
+      "status": "success",
+      "reason": "Primary URL (bls.gov) returned 403. Content assembled from BLS search result snippets and third-party summaries citing BLS data.",
+      "word_count": 775
+    },
+    {
+      "id": 7,
+      "source_name": "EIA Preliminary Monthly Electric Generator Inventory",
+      "url": "https://www.eia.gov/electricity/data/eia860m/",
+      "source_type": "government",
+      "status": "success",
+      "word_count": 795
+    },
+    {
+      "id": 8,
+      "source_name": "Ember US Electricity 2025 Special Report",
+      "url": "https://ember-energy.org/latest-insights/us-electricity-2025-special-report/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 1942
+    },
+    {
+      "id": 9,
+      "source_name": "Grid Strategies: The Era of Flat Power Demand is Over",
+      "url": "https://gridstrategiesllc.com/wp-content/uploads/2023/12/National-Load-Growth-Report-2023.pdf",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "PDF binary could not be extracted as text via WebFetch. Content assembled from project page metadata, WebSearch snippets, and third-party coverage.",
+      "word_count": 466
+    },
+    {
+      "id": 10,
+      "source_name": "EPRI Powering Intelligence Report",
+      "url": "https://www.prnewswire.com/news-releases/epri-study-data-centers-could-consume-up-to-9-of-us-electricity-generation-by-2030-302157970.html",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 503,
+      "notes": "Primary EPRI product page is a JavaScript SPA; PDF was binary. Fetched PR Newswire press release plus search-result summaries."
+    },
+    {
+      "id": 11,
+      "source_name": "Pew Research: US Data Centers Energy Use",
+      "url": "https://www.pewresearch.org/short-reads/2025/10/24/what-we-know-about-energy-use-at-us-data-centers-amid-the-ai-boom/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 406,
+      "notes": "Pew page is JavaScript-heavy and returned limited rendered content. Supplemented with search-result data points (183 TWh, 426 TWh projection, water usage stats, public perception data)."
+    },
+    {
+      "id": 12,
+      "source_name": "Lazard LCOE Analysis",
+      "url": "https://www.lazard.com/research-insights/levelized-cost-of-energyplus-lcoeplus/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 778,
+      "notes": "Landing page fetched; PDF was binary/unextractable. Supplemented with CleanTechnica coverage and search-result LCOE data points."
+    },
+    {
+      "id": 13,
+      "source_name": "LevelTen PPA Price Index",
+      "url": "https://www.leveltenenergy.com/post/levelten-energy-north-america-ppa-price-index-q3-2025",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 1751,
+      "notes": "Full Q3 2025 blog post plus complete PPA Price Index landing page content fetched successfully."
+    },
+    {
+      "id": 14,
+      "source_name": "Uptime Institute PUE Survey",
+      "url": "https://journal.uptimeinstitute.com/large-data-centers-are-mostly-more-efficient-analysis-confirms/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 1042,
+      "notes": "Two Uptime Institute blog articles fetched: 'Large data centers are mostly more efficient' (Feb 2024) and 'Global PUEs \u2014 Are They Going Anywhere?' (Dec 2023), plus 2024 survey data."
+    },
+    {
+      "id": 15,
+      "source_name": "Microsoft FY23 Sustainability Report",
+      "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 852,
+      "notes": "Full PDF exceeded 10MB limit. Assembled from datacenter efficiency page (with PUE/WUE data table) and blog announcement covering FY23 results."
+    },
+    {
+      "id": 16,
+      "source_name": "Meta Sustainability Report",
+      "url": "https://sustainability.atmeta.com/data-centers/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 461,
+      "notes": "Full PDF exceeded 10MB limit; ESG data index was binary. Content from data centers page and search results. PUE 1.08, WUE 0.18."
+    },
+    {
+      "id": 17,
+      "source_name": "CAS: MOFs at Commercial Tipping Point?",
+      "url": "https://www.cas.org/resources/cas-insights/metal-organic-frameworks",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 655,
+      "notes": "Full CAS Insights article fetched successfully with publication details, figures referenced, and commercialization context."
+    },
+    {
+      "id": 18,
+      "source_name": "Tax Foundation OBBBA Analysis",
+      "url": "https://taxfoundation.org/blog/big-beautiful-bill-green-energy-tax-credit-changes/",
+      "source_type": "industry",
+      "status": "success",
+      "word_count": 625,
+      "notes": "Tax Foundation blog article on OBBBA green energy tax credit changes fetched, supplemented with broader OBBBA analysis data from search results."
+    },
+    {
+      "id": 19,
+      "source_name": "WEF: The $3.3 Trillion Question",
+      "url": "https://www.weforum.org/stories/2025/10/data-centres-3-3-trillion-question-heat-cooling/",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "Direct WEF fetch returned 403. Content assembled from Energy Central repost and WebSearch index summaries.",
+      "word_count": 503
+    },
+    {
+      "id": 20,
+      "source_name": "PJM 2027/2028 BRA Report",
+      "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "PDF downloaded and read via PDF reader tool. Full 17-page report content extracted including all tables.",
+      "word_count": 6210
+    },
+    {
+      "id": 21,
+      "source_name": "McKinsey Data Center Energy Analysis",
+      "url": "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/ai-power-expanding-data-center-capacity-to-meet-growing-demand",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "Direct McKinsey fetch timed out repeatedly. Content assembled from Planet-Air and Ocolo.io reposts plus WebSearch summaries.",
+      "word_count": 643
+    },
+    {
+      "id": 22,
+      "source_name": "Boyd Corp: Air vs Liquid Cooling",
+      "url": "https://www.boydcorp.com/thermal/energy-consumption-in-data-centers-air-versus-liquid-cooling.html",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "Boyd site renders content via JavaScript (Divi theme); WebFetch returned only CSS/JS. Content assembled from WebSearch indexed snippets.",
+      "word_count": 510
+    },
+    {
+      "id": 23,
+      "source_name": "Construction Physics: Wholesale Electricity Prices",
+      "url": "https://www.construction-physics.com/p/whats-happening-to-wholesale-electricity",
+      "source_type": "news",
+      "status": "success",
+      "reason": null,
+      "word_count": 300
+    },
+    {
+      "id": 24,
+      "source_name": "Utility Dive: PJM Capacity Prices Record High",
+      "url": "https://www.utilitydive.com/news/pjm-interconnection-capacity-auction-data-center/808264/",
+      "source_type": "news",
+      "status": "success",
+      "reason": "Direct Utility Dive fetch returned 403. Content assembled from Canary Media repost and WebSearch summaries.",
+      "word_count": 476
+    },
+    {
+      "id": 25,
+      "source_name": "Utility Dive: Wind PPA Prices Rising",
+      "url": "https://www.utilitydive.com/news/wind-solar-ppa-prices-level-ten-trio/803792/",
+      "source_type": "news",
+      "status": "success",
+      "reason": "Direct Utility Dive fetch returned 403. Content assembled from Energy Central repost and WebSearch summaries.",
+      "word_count": 397
+    },
+    {
+      "id": 26,
+      "source_name": "PV Magazine: Solar Wind Cheapest Power Sources",
+      "url": "https://pv-magazine-usa.com/2025/06/17/despite-low-gas-prices-solar-wind-remain-cheapest-sources-of-power-in-u-s/",
+      "source_type": "news",
+      "status": "success",
+      "reason": null,
+      "word_count": 195
+    },
+    {
+      "id": 27,
+      "source_name": "Utility Dive: NuScale Project Collapse",
+      "url": "https://www.utilitydive.com/news/nuscale-uamps-project-small-modular-reactor-ramanasmr-/705717/",
+      "source_type": "news",
+      "status": "success",
+      "reason": "Direct Utility Dive fetch returned 403. Content assembled from WebSearch summaries and Beyond Nuclear International repost.",
+      "word_count": 760
+    },
+    {
+      "id": 28,
+      "source_name": "NPR: Data Center Moratorium Movement",
+      "url": "https://www.npr.org/2025/12/09/nx-s1-5637532/environmental-groups-call-for-a-moratorium-on-data-center-construction",
+      "source_type": "news",
+      "status": "success",
+      "word_count": 227
+    },
+    {
+      "id": 29,
+      "source_name": "Grist: US Data Centers and BTM Gas",
+      "url": "https://grist.org/energy/data-centers-natural-gas-methane-behind-the-meter/",
+      "source_type": "news",
+      "status": "success",
+      "word_count": 254
+    },
+    {
+      "id": 30,
+      "source_name": "Canary Media: PJM Ratepayer Impact",
+      "url": "https://www.canarymedia.com/articles/data-centers/pjm-record-capacity-costs-rising-bills",
+      "source_type": "news",
+      "status": "success",
+      "word_count": 314
+    },
+    {
+      "id": 31,
+      "source_name": "Tom's Hardware: Data Centers Wrong Climate",
+      "url": "https://www.tomshardware.com/tech-industry/nearly-7000-of-the-worlds-data-centers-are-built-in-the-wrong-climate",
+      "source_type": "news",
+      "status": "success",
+      "word_count": 1481
+    },
+    {
+      "id": 32,
+      "source_name": "MDPI: Data Center PUE Evaluation Tool",
+      "url": "https://www.mdpi.com/2075-5309/14/1/299",
+      "source_type": "academic",
+      "status": "failed",
+      "reason": "MDPI returns HTTP 403 Forbidden on all attempts including direct URL, DOI redirect, /htm suffix, ResearchGate mirror, and SSRN preprint. Site blocks automated fetching."
+    },
+    {
+      "id": 32,
+      "source_name": "MDPI: Data Center PUE Evaluation Tool",
+      "url": "https://www.mdpi.com/",
+      "source_type": "academic",
+      "status": "failed",
+      "reason": "MDPI returns HTTP 403 on all access paths",
+      "word_count": 0
+    },
+    {
+      "id": 33,
+      "source_name": "MOF Adsorbents in HVAC Systems Survey (Energies)",
+      "url": "https://www.mdpi.com/1996-1073/15/23/8908",
+      "source_type": "academic",
+      "status": "failed",
+      "reason": "MDPI returns HTTP 403 Forbidden on all attempts including direct URL, DOI redirect, /htm suffix, and university repository mirror (flore.unifi.it). Site blocks automated fetching."
+    },
+    {
+      "id": 33,
+      "source_name": "MOF Adsorbents in HVAC Systems Survey (Energies)",
+      "url": "https://doi.org/10.3390/en15238908",
+      "source_type": "academic",
+      "status": "failed",
+      "reason": "MDPI returns HTTP 403 on all access paths",
+      "word_count": 0
+    },
+    {
+      "id": 34,
+      "source_name": "Duke Nicholas Institute: Data Center Demand Flexibility",
+      "url": "https://nicholasinstitute.duke.edu/articles/study-finds-headroom-grid-data-centers",
+      "source_type": "academic",
+      "status": "success",
+      "word_count": 603
+    },
+    {
+      "id": 35,
+      "source_name": "Nature: MOFs as Advanced Moisture Sorbents",
+      "url": "https://www.nature.com/articles/s41598-018-33704-4",
+      "source_type": "academic",
+      "status": "success",
+      "word_count": 313
+    },
+    {
+      "id": 36,
+      "source_name": "NVIDIA DGX Platform Specifications",
+      "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+      "source_type": "technical",
+      "status": "success",
+      "word_count": 2091
+    },
+    {
+      "id": 37,
+      "source_name": "ASHRAE Thermal Guidelines for Data Centers",
+      "url": "https://envigilance.com/compliance/ashrae-tc-9-9/",
+      "source_type": "technical",
+      "status": "success",
+      "reason": "Original ASHRAE PDF was binary/compressed. Used Envigilance compliance guide which provides comprehensive ASHRAE TC 9.9 coverage including all equipment classes, temperature/humidity specs, and case studies.",
+      "word_count": 994
+    },
+    {
+      "id": 38,
+      "source_name": "IEEE Spectrum: Cool(ing) Ideas for Tropical Data Centers",
+      "url": "https://spectrum.ieee.org/data-centers-designed-for-tropics",
+      "source_type": "technical",
+      "status": "success",
+      "reason": "Article content loaded dynamically via JavaScript; full body text not available via fetch. Supplemented with NUS press release and search-extracted article details covering STDCT testbed, StatePoint cooling, and desiccant heat exchangers.",
+      "word_count": 700
+    },
+    {
+      "id": 39,
+      "source_name": "DataCenterDynamics: Liquid Cooling Future",
+      "url": "https://www.datacenterdynamics.com/en/opinions/liquid-cooling-the-future-of-data-center-architecture-and-operations/",
+      "source_type": "technical",
+      "status": "success",
+      "reason": "DCD returned HTTP 403 on multiple attempts. Used Socomec authorized partner reprint (emea.socomec.com) which reproduces the full article content, plus market data from search results.",
+      "word_count": 992
+    },
+    {
+      "id": 40,
+      "source_name": "NVIDIA Blog: Inside Blackwell Ultra",
+      "url": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+      "source_type": "technical",
+      "status": "success",
+      "reason": null,
+      "word_count": 474
+    },
+    {
+      "id": 41,
+      "source_name": "DataCenterDynamics: Data Center Humidity",
+      "url": "https://www.datacenterdynamics.com/en/analysis/consistency-is-key-the-importance-of-data-center-humidity/",
+      "source_type": "technical",
+      "status": "success",
+      "reason": "DCD returned HTTP 403 on multiple attempts including Spanish version. Content reconstructed from search result snippets and web search context including expert quotes from Ken Fulk, Maurizio Frizziero, and Steve Skill. Marked as partial in file metadata.",
+      "word_count": 405
+    },
+    {
+      "id": 42,
+      "source_name": "IEEFA: PJM Capacity Market Analysis",
+      "url": "https://ieefa.org/resources/projected-data-center-growth-spurs-pjm-capacity-prices-factor-10",
+      "source_type": "industry",
+      "status": "success",
+      "reason": null,
+      "word_count": 1107
+    },
+    {
+      "id": 43,
+      "source_name": "Global Energy Monitor: Gas Power Tracker",
+      "url": "https://globalenergymonitor.org/report/betting-big-on-data-centers-u-s-now-leads-world-for-new-gas-power-development/",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "GEM report page returned empty content on multiple fetch attempts. Content sourced from Just The News/Center Square reprint and Impakter ESG recap, plus search-extracted data points and statistics.",
+      "word_count": 775
+    },
+    {
+      "id": 44,
+      "source_name": "ACEEE: Data Centers as Flexible Grid Resources",
+      "url": "https://www.aceee.org/white-paper/2025/10/opportunities-use-energy-efficiency-and-demand-flexibility-reduce-data-center",
+      "source_type": "industry",
+      "status": "success",
+      "reason": "PDF was binary/compressed. Used white paper landing page plus companion blog post content.",
+      "word_count": 953
+    },
+    {
+      "id": 45,
+      "source_name": "AirJoule Technologies (MOF Commercial Player)",
+      "url": "https://airjouletech.com",
+      "source_type": "industry",
+      "status": "success",
+      "reason": null,
+      "word_count": 491
+    }
+  ]
+}

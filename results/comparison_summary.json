@@ -1,0 +1,67 @@
+{
+  "total_queries": 20,
+  "winners": {
+    "RAG": 11,
+    "Agentic": 6,
+    "Tie": 3
+  },
+  "avg_scores": {
+    "rag": {
+      "accuracy": 4.0,
+      "completeness": 3.15,
+      "precision": 4.4
+    },
+    "agentic": {
+      "accuracy": 3.5,
+      "completeness": 3.2,
+      "precision": 3.4
+    }
+  },
+  "total_tokens": {
+    "rag": {
+      "input": 104148,
+      "output": 7585
+    },
+    "agentic": {
+      "input": 370337,
+      "output": 17224
+    }
+  },
+  "avg_time_s": {
+    "rag": 8.9581,
+    "agentic": 30.727899999999998
+  },
+  "avg_tool_calls": 5.0,
+  "by_difficulty": {
+    "simple_factual": {
+      "RAG": 1,
+      "Agentic": 1,
+      "Tie": 2,
+      "count": 4
+    },
+    "table_lookup": {
+      "RAG": 2,
+      "Agentic": 1,
+      "Tie": 0,
+      "count": 3
+    },
+    "cross_domain": {
+      "RAG": 2,
+      "Agentic": 1,
+      "Tie": 0,
+      "count": 3
+    },
+    "quantitative": {
+      "RAG": 1,
+      "Agentic": 3,
+      "Tie": 0,
+      "count": 4
+    },
+    "synthesis": {
+      "RAG": 5,
+      "Agentic": 0,
+      "Tie": 1,
+      "count": 6
+    }
+  }
+}
